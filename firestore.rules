@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users — advisor profiles keyed by advisor code
+    // Read open (login flow checks if code exists); write open (advisors update own data)
+    match /users/{code} {
+      allow read, write: if true;
+    }
+
+    // notices, schedules, refunds — all app users need read/write
+    match /notices/{id} {
+      allow read, write: if true;
+    }
+    match /schedules/{id} {
+      allow read, write: if true;
+    }
+    match /refunds/{id} {
+      allow read, write: if true;
+    }
+
+    // Catch-all: deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
