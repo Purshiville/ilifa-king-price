@@ -567,6 +567,17 @@ function toggleDarkMode(){
   }
 })();
 
+// One-time 2027 new-year reset — clears all 2026 production stats and top-3
+// so the King Price app starts completely clean for the new year.
+(function(){
+  if(!localStorage.getItem('tl_kp_reset_2027')){
+    Object.keys(localStorage).forEach(k=>{
+      if(k.startsWith('tl_prod_stats_2026')||k==='tl_top3')localStorage.removeItem(k);
+    });
+    localStorage.setItem('tl_kp_reset_2027','1');
+  }
+})();
+
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.location.hash==='#mastheadpartner'){
     const auth=document.getElementById('authScreen');
