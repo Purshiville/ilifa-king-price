@@ -1,6 +1,6 @@
 // King Price — Service Worker
 // UPDATE BUILD on every deploy to trigger auto-reload for all users
-const BUILD = '20261217-265-kp';
+const BUILD = '20261218-266-kp';
 const CACHE = 'kp-' + BUILD;
 
 // Install: activate immediately, don't wait for old tabs to close
