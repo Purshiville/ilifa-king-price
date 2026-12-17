@@ -679,13 +679,7 @@ const ADVISOR_LIST = [
 ].sort((a,b)=>a.name.localeCompare(b.name));
 const _advisorNameMap=Object.fromEntries(ADVISOR_LIST.map(a=>[a.code,a.name]));
 
-const INACTIVE_ADVISORS=[
-  {code:'SKA315496', name:'Litha Qashani'},
-  {code:'SKA310889', name:'Lwahluma Mtsulwana'},
-  {code:'SKA315109', name:'Roger Pretorius'},
-  {code:'SKA315568', name:'Stefan Barnard'},
-  {code:'SKA315759', name:'Lutho Mphahlele'},
-].sort((a,b)=>a.name.localeCompare(b.name));
+const INACTIVE_ADVISORS=[];
 const BONUS_TIERS=[
   {tier:1,label:'Tier 1',cases:120,api:315000,pers:78,bonus:15000},
   {tier:2,label:'Tier 2',cases:90,api:235000,pers:74,bonus:10000},
