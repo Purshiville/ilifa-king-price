@@ -478,7 +478,7 @@ const FP_CATEGORIES=[
 ];
 
 const QLINK_DATES={'202604':[{d:'2026-03-12'},{d:'2026-03-16'},{d:'2026-03-19'},{d:'2026-03-23'}],'202605':[{d:'2026-04-13'},{d:'2026-04-16'},{d:'2026-04-20'},{d:'2026-04-23'}],'202606':[{d:'2026-05-11'},{d:'2026-05-14'},{d:'2026-05-18'},{d:'2026-05-21'}],'202607':[{d:'2026-06-11'},{d:'2026-06-15'},{d:'2026-06-18'},{d:'2026-06-22'}],'202608':[{d:'2026-07-13'},{d:'2026-07-16'},{d:'2026-07-20'},{d:'2026-07-23'}],'202609':[{d:'2026-08-13'},{d:'2026-08-17'},{d:'2026-08-20'},{d:'2026-08-24'}],'202610':[{d:'2026-09-10'},{d:'2026-09-14'},{d:'2026-09-17'},{d:'2026-09-21'}],'202611':[{d:'2026-10-12'},{d:'2026-10-15'},{d:'2026-10-19'},{d:'2026-10-22'}],'202612':[{d:'2026-11-05'},{d:'2026-11-09'},{d:'2026-11-12'},{d:'2026-11-16'},{d:'2026-11-19'}]};
-const PROD_CUTOFFS=[{opens:'2026-01-24',cutoff:'2026-02-20'},{opens:'2026-02-21',cutoff:'2026-03-20'},{opens:'2026-03-21',cutoff:'2026-04-17'},{opens:'2026-04-18',cutoff:'2026-05-22'},{opens:'2026-05-23',cutoff:'2026-06-19'},{opens:'2026-06-20',cutoff:'2026-07-24'},{opens:'2026-07-25',cutoff:'2026-08-21'},{opens:'2026-08-22',cutoff:'2026-09-18'},{opens:'2026-09-19',cutoff:'2026-10-23'},{opens:'2026-10-24',cutoff:'2026-11-20'},{opens:'2026-11-21',cutoff:'2026-12-04'}];
+const PROD_CUTOFFS=[{opens:'2026-01-24',cutoff:'2026-02-20'},{opens:'2026-02-21',cutoff:'2026-03-20'},{opens:'2026-03-21',cutoff:'2026-04-17'},{opens:'2026-04-18',cutoff:'2026-05-22'},{opens:'2026-05-23',cutoff:'2026-06-19'},{opens:'2026-06-20',cutoff:'2026-07-24'},{opens:'2026-07-25',cutoff:'2026-08-21'},{opens:'2026-08-22',cutoff:'2026-09-18'},{opens:'2026-09-19',cutoff:'2026-10-23'},{opens:'2026-10-24',cutoff:'2026-11-20'},{opens:'2026-11-21',cutoff:'2026-12-04'},{opens:'2026-12-12',cutoff:'2027-01-22'},{opens:'2027-01-23',cutoff:'2027-02-19'},{opens:'2027-02-20',cutoff:'2027-03-19'},{opens:'2027-03-20',cutoff:'2027-04-23'},{opens:'2027-04-24',cutoff:'2027-05-21'},{opens:'2027-05-22',cutoff:'2027-06-18'},{opens:'2027-06-19',cutoff:'2027-07-23'},{opens:'2027-07-24',cutoff:'2027-08-20'},{opens:'2027-08-21',cutoff:'2027-09-17'},{opens:'2027-09-18',cutoff:'2027-10-22'},{opens:'2027-10-23',cutoff:'2027-11-19'},{opens:'2027-11-20',cutoff:'2027-12-03'},{opens:'2027-12-04',cutoff:'2028-01-22'}];
 const PAYMENT_DATES=[1,15,20,25,26,29,30,31];
 const DAILY_TIPS=[
   `<b>Tip:</b> Always open with a budget question — "How much are you currently spending on insurance?" anchors the conversation before you reveal premiums.`,
@@ -6336,7 +6336,7 @@ function showBriefBlowup(type){
     rows+=`<div style="margin-top:8px;padding:8px 10px;background:#fef9c3;border-radius:8px;font-size:11px;color:#92400e;">Submit on Connect Me before 13:00 to guarantee the deduction on that salary month.</div>`;
 
   } else if(type==='prod'){
-    title='📋 Production Cut-off Dates 2026';
+    title='📋 Production Cut-off Dates 2027';
     rows=PROD_CUTOFFS.map(p=>{
       const isPast=p.cutoff<todayStr;
       const isActive=todayStr>=p.opens&&todayStr<=p.cutoff;
@@ -6353,7 +6353,7 @@ function showBriefBlowup(type){
         <span style="font-size:10px;color:#9ca3af;flex-shrink:0;margin-left:8px;">${weeks}w</span>
       </div>`;
     }).join('');
-    rows+=`<div style="margin-top:6px;padding:8px 10px;background:#fee2e2;border-radius:8px;font-size:11px;color:#991b1b;">⚠️ December is only 2 weeks — shortest cut-off of the year.</div>`;
+    rows+=`<div style="margin-top:6px;padding:8px 10px;background:#fee2e2;border-radius:8px;font-size:11px;color:#991b1b;">⚠️ December 2027 cut-off is 03 Dec — only 3 weeks. Shortest month of the year. Plan ahead.</div>`;
 
   } else if(type==='collection'){
     const now2=new Date();
