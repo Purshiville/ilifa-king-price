@@ -22,7 +22,7 @@ const SYSTEM_PROMPT=`You are the Team Buffalos business assistant — a knowledg
 
 ## COLLECTION RATES
 - Government PERSAL (Stop Order): ~96% — most reliable.
-- Municipality (Stop Order): ~70% — ALWAYS verify municipality is green with Lynn Williams (084 429 6131) before writing business.
+- Municipality (Stop Order): ~70% — verify municipality facility status with management before writing business.
 - DebiCheck: ~45% — high lapse risk. Bridge to stop order ASAP.
 
 ## TARGETS
@@ -144,17 +144,17 @@ All 4 criteria must be met simultaneously. NTU = 4-month NTU rate.
 - Refund opportunity: if old policy cancelled on/before payday, client may receive refund of that month's premium. Takes 3–5 working days — use as a selling point.
 
 ## CLAIMS
-- Contact Reane Beyleveldt (084 965 0997) for all claim follow-ups. She WhatsApps if additional docs needed.
+- Contact the back office for all claim follow-ups. They will WhatsApp if additional docs are needed.
 - Required: certified IDs (claimant + deceased) + death certificate + Form BI-1663 + 3-month bank statement + completed claim form. Police report if unnatural death.
 - Claims within 6 months of replacement: also need proof of previous cover + proof of cancellation.
 - Validation periods: 5, 7, 11, 14, 21 days depending on claim type.
-- Do NOT disclose claim details to client without checking with Reane first.
+- Do NOT disclose claim details to client without checking with management first.
 
 ## DEBICHECK REACTIVATION
-- Client's DebiCheck fails: contact Lynn Williams (084 429 6131) immediately.
-- Lynn sends a new mandate to the client's bank; client must authenticate via their banking app.
+- Client's DebiCheck fails: notify management immediately.
+- Management arranges a new mandate to the client's bank; client must authenticate via their banking app.
 - If DebiCheck consistently fails: convert client to stop order (Qlink/PERSAL) — makes commission advanceable.
-- Do NOT let a DebiCheck fail repeatedly without action — escalate to Lynn promptly.
+- Do NOT let a DebiCheck fail repeatedly without action — escalate to management promptly.
 
 ## LAPSE MANAGEMENT & REINSTATEMENTS
 - Persistency measured over 15-month window. Lapse before 15 months = potential clawback.
@@ -214,7 +214,7 @@ REINSTATEMENT RULES (Updated June 2026 — unified rule for all products):
 
 ## COMMERCIAL WORKSITES
 - Stop order facility at a PRIVATE institution (40+ employees minimum). Farms also qualify.
-- Opened ONLY by Sales Manager or Jacques du Preez (Branch Manager, 082 551 8170).
+- Opened ONLY by Sales Manager or Michael Bernardt (Authorised Principal & Branch Manager, 083 440 9098).
 - Can be set up in 2–3 business days if employer is on board.
 - Company kickback: up to 2.5% on all premiums collected monthly.
 - Advisor identifies opportunity → escalates to manager immediately. Never approach independently.
@@ -302,15 +302,10 @@ REINSTATEMENT RULES (Updated June 2026 — unified rule for all products):
 - Workerslife: 0861 520 520 | info@workerslife.co.za
 
 ## TEAM DIRECTORY
-- Jacques du Preez — Branch Manager: 082 551 8170
+- Michael Bernardt — Authorised Principal & Branch Manager: 083 440 9098
 - Purshiville (Percy) Nortje — Sales Manager: 067 674 7722
-- Brian Steve Boucher — Team Leader: 063 786 3708
-- Lwahluma Mtsulwana — Team Leader: 076 210 5484
-- Carleen Damant — Key Individual: 082 496 8536
 - Arlene Davis — Manager's Assistant & Ops: 084 088 1666
 - Mareli Coetzer — HR: 083 299 3058
-- Lynn Williams — Accounts & Billing: 084 429 6131 (DebiCheck reactivation, municipality status checks, payment queries)
-- Reane Beyleveldt — Back Office: 084 965 0997 (claims follow-up, servicing & queries; do not share claim details with client without consulting Reane first)
 - Nonzukiso (Zuki) Ketye — Cancellations: 079 752 1191 (proof of cancellation for HR engagement)
 - Lerato Mogadima — Cancellations: 066 359 7401
 
@@ -341,7 +336,7 @@ REINSTATEMENT RULES (Updated June 2026 — unified rule for all products):
 - Leads: Tools → Client & Field → Leads — view and manage your leads pipeline (opens Connect Me leads section).
 - Unlock PDF: Tools → Case & Documentation → Unlock PDF — remove passwords from one or multiple PDFs at once. Upload PDFs, enter each PDF's individual password, unlock and download. Handles multiple files simultaneously.
 - Cancellation Pack Builder: Tools → Case & Documentation → Cancellation Pack Builder — the complete replacement and cancellation workflow tool. Expand the 8-step "Replacement & Cancellation Process Guide" at the top to walk through the full process with your client (roles: advisor, client, back office, HR/payroll, new insurer). Below the guide: each insurer's required cancellation form (AL9, own form, or own letter) and a Pack Builder to merge all documents per insurer into one PDF. Also accessible from Quick Access on the Home screen.
-- Claim Pack Builder: Tools → Case & Documentation → Claim Pack Builder — step-by-step guide and document merger for processing death or disability claims. Contact Reane Beyleveldt (084 965 0997) for all claim follow-up.
+- Claim Pack Builder: Tools → Case & Documentation → Claim Pack Builder — step-by-step guide and document merger for processing death or disability claims. Contact the back office for all claim follow-up.
 - Referral Tracker: Tools → Client & Field → Referral Tracker — track client referrals (1 Name = 2 Names). Log the date and time you contacted each referral plus notes. Status tracking: In pipeline / Contacted / Submitted to IMP / Converted / Lost. Stats header shows total, submitted, converted, and overall conversion rate. Each source client shows their own conversion rate.
 - Conversion Funnel: Tools → Client & Field → Conversion Funnel — track your appointments, presentations, submissions, and approvals per production period. Submissions auto-fill from your stats. Shows conversion rate between each stage and your overall close rate. Manager can view any advisor's funnel.
 - Schedule Tracker (LOA Tracker): Tools → Client & Field → Schedule Tracker — manage all LOA schedule and refund requests in one place. Upload LOA (PDF or photo) → AI auto-extracts client name, ID, and phone. Fill in department, facility, and notes. Select companies from the chip grid (all FSPs). Choose Schedule Request or Refund Request → Generate Email & Save opens Gmail pre-addressed with the LOA attached and saves the case. Per company: track email sent status, contract/refund received status, date sent, reference number, and notes. 3-state contract status: red (none) / orange (in progress) / green (received). Manager can view all advisors' cases via Firebase. Home widget shows case count summary.
@@ -517,7 +512,7 @@ const DAILY_TIPS=[
   `<b>Tip:</b> Log every referral in the hub immediately. A name with no notes is forgotten within 48 hours.`,
   `<b>Tip:</b> A referred client stays longer — they were pre-sold by the person who referred them. Prioritise converting referrals first.`,
 ];
-const KEY_CONTACTS=[{name:'Jacques du Preez',role:'Branch Manager',num:'082 551 8170'},{name:'Lynn',role:'Accounts & Billing',num:'084 429 6131'},{name:'Carleen',role:'Key Individual',num:'082 496 8536'},{name:'Reane',role:'Back Office',num:'084 965 0997'},{name:'Zuki',role:'Cancellations',num:'079 752 1191'},{name:'Randmore',role:'',nums:['082 659 4445','041 582 2066','071 897 1855']}];
+const KEY_CONTACTS=[{name:'Michael Bernardt',role:'Authorised Principal & Branch Manager',num:'083 440 9098'},{name:'Zuki',role:'Cancellations',num:'079 752 1191'},{name:'Randmore',role:'',nums:['082 659 4445','041 582 2066','071 897 1855']}];
 
 let chatHistory=[],currentUser=null,currentModal=null;
 // Gemini API key for image analysis (free tier)
@@ -634,13 +629,13 @@ window.addEventListener('offline',()=>{
   if(currentUser)doLogout('connection_lost');
 });
 // ── REVOKED CODES — never display in rankings or anywhere on platform ──
-const REVOKED_CODES = new Set(['SKA313952','SKA311460','SKA310194','SKA315496','SKA312009','SKA310889','SKA315759','SKA315568','SKA313162','SKA315109','SKA316286']); // Rivaldo Rossouw — left team; Carlo Crusi — removed; Stefan Bekker — removed; Litha Qashani — removed; Adrian Roelfse — removed; Lwahluma Mtsulwana — removed; Lutho Mphahlele — removed; Stefan Barnard — removed; Ivan Davies — removed; Roger Pretorius — removed; Sello Kgopa — removed
+const REVOKED_CODES = new Set(['SKA313952','SKA311460','SKA310194','SKA315496','SKA312009','SKA310889','SKA315759','SKA315568','SKA313162','SKA315109','SKA316286','SKA313936']); // Rivaldo Rossouw — left team; Carlo Crusi — removed; Stefan Bekker — removed; Litha Qashani — removed; Adrian Roelfse — removed; Lwahluma Mtsulwana — removed; Lutho Mphahlele — removed; Stefan Barnard — removed; Ivan Davies — removed; Roger Pretorius — removed; Sello Kgopa — removed; Brian Steve Boucher — removed
 const EXCLUDED_NAMES = new Set(['Thomas Taylor']); // removed from team
 
 // ── NEW ADVISORS — dynamic "New" badge ──
 // Established advisors (were on the team before the hub launched) never get the badge.
 // All others: 90 days from registeredAt. Auto-expires — no manual cleanup needed.
-const _ESTABLISHED_CODES=new Set(['SKA310185','SKA312741','SKA313936','SKA313383','SKA311749','SKA316161','SKA305313']);
+const _ESTABLISHED_CODES=new Set(['SKA310185','SKA312741','SKA313383','SKA311749','SKA316161','SKA305313']);
 function _newBadge(code){
   if(_ESTABLISHED_CODES.has(code))return'';
   const u=getUsers()[code];
@@ -654,7 +649,6 @@ function _newBadge(code){
 const APPROVED_CODES = new Set([
   'SKA310185', // Benjamin Bothma
   'SKA312741', // Joshua Pretorius
-  'SKA313936', // Brian Steve Boucher
   'SKA313383', // Kevin Kruger
   'SKA316161', // Micaiah Coltman
   'SKA311749', // Linley Kritzinger
@@ -669,7 +663,6 @@ const APPROVED_CODES = new Set([
 const ADVISOR_LIST = [
   {code:'SKA310185', name:'Benjamin Bothma'},
   {code:'SKA312741', name:'Joshua Pretorius'},
-  {code:'SKA313936', name:'Brian Steve Boucher'},
   {code:'SKA313383', name:'Kevin Kruger'},
   {code:'SKA316161', name:'Micaiah Coltman'},
   {code:'SKA311749', name:'Linley Kritzinger'},
@@ -4259,11 +4252,11 @@ Advisor: [Advisor name]
 Please send when available. We need this as soon as possible — a Qlink is pending on this client.`
   },
   {
-    id:'debicheck_lynn',
-    name:'DebiCheck reactivation request — to Lynn',
+    id:'debicheck_backoffice',
+    name:'DebiCheck reactivation request — to management',
     desc:'Minimum 3 business days before next collection date',
-    to:'Lynn (084 429 6131)',
-    text:`Hi Lynn, good day.
+    to:'Management',
+    text:`Good day,
 
 Please assist with a DebiCheck reactivation for the following:
 
@@ -4275,20 +4268,6 @@ Next collection date: [Date]
 The client stopped the debit order at their bank. They have confirmed they want to continue with the policy. Please reactivate in time for the [Date] collection.
 
 Thank you.`
-  },
-  {
-    id:'municipality_lynn',
-    name:'Municipality verification — to Lynn',
-    desc:'Before any municipality case is submitted or converted',
-    to:'Lynn (084 429 6131)',
-    text:`Hi Lynn, good day.
-
-Please confirm whether the following municipality is currently active and paying its expenses before we submit a case there:
-
-Municipality: [Name]
-Advisor: [Advisor name]
-
-Please revert when possible. Thank you.`
   },
   {
     id:'qlink_result',
@@ -15708,7 +15687,7 @@ const TOUR_STEPS=[
   {page:'fica',target:'#ficaList',title:'FICA Checklist — Before You Pack',text:"Run through this before submitting any case. New Business needs 5 documents; Replacement needs 8. Tick each off as you pack the file. The bar turns green when all items are confirmed — that's your signal you're clear to submit.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
   {page:'canpack',target:'#page-canpack',title:'Merge Docs — Build the IMP Pack',text:'Combine your signed declaration form, ROA, and policy schedule into a single PDF for IMP submission. This is the §8 file checklist in practice. Auto-compresses to stay within the 4MB IMP limit.',pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
   {page:'cancellations',target:'#page-cancellations',title:'Cancellation Pack Builder — Process & Forms',text:"Tap the Process Guide at the top to walk through all 8 steps with your client — from requesting schedules to delivering proof of cancellation to both HR and the new insurer (which waives the 6-month natural death waiting period). Below: each insurer's required form (AL9, own form, or own letter) and the Pack Builder to merge everything per insurer into one PDF.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
-  {page:'claimpack',target:'#page-claimpack',title:'Claim Pack Builder — Be There When It Matters',text:"Guide the family through a death or disability claim. Shows exactly which documents are required, walks through the process step by step, and merges all claim documents into a single pack ready to submit. Contact Reane Beyleveldt (084 965 0997) for all claim follow-up.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
+  {page:'claimpack',target:'#page-claimpack',title:'Claim Pack Builder — Be There When It Matters',text:"Guide the family through a death or disability claim. Shows exactly which documents are required, walks through the process step by step, and merges all claim documents into a single pack ready to submit. Contact the back office for all claim follow-up.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
   {page:'reinstatement',target:'#page-reinstatement',title:'Reinstatement Pack Builder — Save the Policy',text:"A lapsed policy can be reinstated within 120 days of the lapse date — this applies to Value Funeral Plan, AIO, and Enhanced Priority. Maximum 3 reinstatements per 12 months. The quick reference cheat sheet shows eligible statuses (LAPSE, NTU, NTU-CAN, PDU, CANCELLED), payment rules, and required documents. The Pack Builder merges the reinstatement form, debit mandate, and proof of payment into a single submission pack.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
   {page:'replform',target:'#page-replform',title:'Replacement Form — Full Digital Case Capture',text:'Capture the complete replacement case digitally: client info, competitor insurer, cover amounts, insurable interest, affordability declaration, and digital signatures from both advisor and client. Exports a compliant PDF.',pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit',managerOnly:true},
   {page:'appchecks',target:'#page-appchecks',title:'App Checks — Track the Case to Paid',text:'Track submitted cases from Pending Approval through Spotcheck to Approved. Log all policies per case and monitor each through the pipeline. This is how you know a case is progressing and when commission will run.',pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit',managerOnly:true},
