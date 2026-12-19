@@ -1022,7 +1022,7 @@ function renderActivityLog(){
     const onlineNow=allUsers.filter(u=>u.lastActive&&(now-new Date(u.lastActive).getTime())<15*60*1000).length;
     const actionsToday=todayEntries.length;
     const stat=(icon,val,label,col)=>`<div style="flex:1;min-width:80px;background:#fff;border:1px solid #e8e4db;border-radius:14px;padding:12px 10px;text-align:center;"><div style="font-size:22px;font-weight:800;color:${col};">${val}</div><div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;">${icon} ${label}</div></div>`;
-    statsEl.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:16px;">${stat('',''+onlineNow,'Online now','#16a34a')}${stat('',''+activeToday,'Active today','#c9922a')}${stat('',''+actionsToday,'Actions today','#0d1f3c')}</div>`;
+    statsEl.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:16px;">${stat('',''+onlineNow,'Online now','#16a34a')}${stat('',''+activeToday,'Active today','#A8001C')}${stat('',''+actionsToday,'Actions today','#0d1f3c')}</div>`;
   }
 
   // ── INACTIVE USERS ──
@@ -1059,7 +1059,7 @@ function renderActivityLog(){
         byUser[k][e.action]=(byUser[k][e.action]||0)+1;
       });
       const users=Object.keys(byUser).sort((a,b)=>{const ta=Object.values(byUser[a]).reduce((s,v)=>s+v,0);const tb=Object.values(byUser[b]).reduce((s,v)=>s+v,0);return tb-ta;});
-      const chip=(action,count)=>`<span style="background:#f0f4ff;color:#1e40af;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;margin-right:4px;">${ACT_LABELS[action]||action} ×${count}</span>`;
+      const chip=(action,count)=>`<span style="background:#fef9ec;color:#1e40af;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;margin-right:4px;">${ACT_LABELS[action]||action} ×${count}</span>`;
       lbEl.innerHTML=`<div style="margin-bottom:16px;"><div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Tool usage</div><div style="background:#fff;border:1px solid #e8e4db;border-radius:14px;overflow:hidden;">${users.map((u,i)=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-top:${i?'1px solid #f4f2ed':'none'};${i%2===0?'':'background:#fafaf9;'}"><div style="font-size:12px;font-weight:700;color:#0d1f3c;min-width:130px;">${u}</div><div style="flex:1;flex-wrap:wrap;display:flex;gap:4px;">${Object.keys(byUser[u]).map(a=>chip(a,byUser[u][a])).join('')}</div></div>`).join('')}</div></div>`;
     }else{
       lbEl.innerHTML='';
@@ -1197,9 +1197,9 @@ function _updateProfileSwitcherUI(){
   if(!mgrOpt||!advOpt)return;
   if(isAdvisorPreview){
     mgrOpt.style.border='2px solid #e5e7eb';mgrOpt.style.background='#fff';mgrOpt.style.color='#6b7280';
-    advOpt.style.border='2px solid #0d1f3c';advOpt.style.background='#f0f4ff';advOpt.style.color='#0d1f3c';
+    advOpt.style.border='2px solid #0d1f3c';advOpt.style.background='#fef9ec';advOpt.style.color='#0d1f3c';
   }else{
-    mgrOpt.style.border='2px solid #0d1f3c';mgrOpt.style.background='#f0f4ff';mgrOpt.style.color='#0d1f3c';
+    mgrOpt.style.border='2px solid #0d1f3c';mgrOpt.style.background='#fef9ec';mgrOpt.style.color='#0d1f3c';
     advOpt.style.border='2px solid #e5e7eb';advOpt.style.background='#fff';advOpt.style.color='#6b7280';
   }
 }
@@ -1733,8 +1733,8 @@ function renderProdStats(data,period){
   if(my){
     const cp=my.targetCases?Math.min(Math.round(my.actualCases/my.targetCases*100),100):0;
     const pp=my.targetPremium?Math.min(Math.round(my.actualPremium/my.targetPremium*100),100):0;
-    const cc=cp>=100?'#16a34a':cp>=70?'#c9922a':'#dc2626';
-    const pc=pp>=100?'#16a34a':pp>=70?'#c9922a':'#dc2626';
+    const cc=cp>=100?'#16a34a':cp>=70?'#A8001C':'#dc2626';
+    const pc=pp>=100?'#16a34a':pp>=70?'#A8001C':'#dc2626';
     personalEl.style.display='block';
     const _chip=(val,label,good)=>val!=null?`<div style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:${good?'#f0fdf4':'#fef2f2'};color:${good?'#16a34a':'#dc2626'};border:1px solid ${good?'#86efac':'#fca5a5'};">${label} ${val}%</div>`:'';
     const ntu4Chip=_chip(my.ntu4Month,'4M NTU',my.ntu4Month<15);
@@ -1801,14 +1801,14 @@ function renderProdStats(data,period){
   const totalAPI=totalPrem*12;
   const premRows=byPrem.map((a,i)=>{
     const pp=a.targetPremium?Math.min(Math.round(a.actualPremium/a.targetPremium*100),100):0;
-    const pc=pp>=100?'#16a34a':pp>=70?'#c9922a':'#dc2626';
+    const pc=pp>=100?'#16a34a':pp>=70?'#A8001C':'#dc2626';
     const isMe=a.code===currentUser.code;
     const api=(a.actualPremium||0)*12;
     return`<tr style="${isMe?'background:#fdf6ed;font-weight:700;':''}">`+
       `<td style="padding:8px 10px;font-size:13px;text-align:center;">${medals[i]||i+1}</td>`+
       `<td style="padding:8px 10px;font-size:12px;font-weight:${isMe?700:600};color:#0d1f3c;">${_advisorNameMap[a.code]||a.name}${isMe?' <span style="color:#f59e0b;">★</span>':''}${_newBadge(a.code)}</td>`+
       `<td style="padding:8px 10px;font-size:12px;font-weight:700;color:${pc};">R${(a.actualPremium||0).toLocaleString()}</td>`+
-      `<td style="padding:8px 10px;font-size:11px;font-weight:600;color:#7c3aed;">R${api.toLocaleString()}</td>`+
+      `<td style="padding:8px 10px;font-size:11px;font-weight:600;color:#A8001C;">R${api.toLocaleString()}</td>`+
       `<td style="padding:8px 10px;font-size:11px;color:#6b7280;">${pp}%</td>`+
       `</tr>`;
   }).join('');
@@ -1818,7 +1818,7 @@ function renderProdStats(data,period){
   const totalCases=byCases.reduce((s,a)=>s+(a.actualCases||0),0);
   const caseRows=byCases.map((a,i)=>{
     const cp=a.targetCases?Math.min(Math.round(a.actualCases/a.targetCases*100),100):0;
-    const cc=cp>=100?'#16a34a':cp>=70?'#c9922a':'#dc2626';
+    const cc=cp>=100?'#16a34a':cp>=70?'#A8001C':'#dc2626';
     const isMe=a.code===currentUser.code;
     return`<tr style="${isMe?'background:#fdf6ed;font-weight:700;':''}">`+
       `<td style="padding:8px 10px;font-size:13px;text-align:center;">${medals[i]||i+1}</td>`+
@@ -1829,7 +1829,7 @@ function renderProdStats(data,period){
   }).join('');
 
   teamEl.innerHTML=
-    `<div class="team-stats-card" style="margin-bottom:10px;"><div class="team-stats-hd" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">💰 ${periodLabel}</div><div style="color:#fff;font-size:14px;font-weight:700;">Most Premiums</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#f5d98b;font-size:12px;font-weight:800;">R${totalPrem.toLocaleString()}</div><div style="color:#c4b5fd;font-size:10px;font-weight:700;margin-top:1px;">API R${totalAPI.toLocaleString()}</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>#</th><th>Advisor</th><th>Premium</th><th>API</th><th>vs Target</th></tr></thead><tbody>${premRows}</tbody></table></div></div>`+
+    `<div class="team-stats-card" style="margin-bottom:10px;"><div class="team-stats-hd" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">💰 ${periodLabel}</div><div style="color:#fff;font-size:14px;font-weight:700;">Most Premiums</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#f5d98b;font-size:12px;font-weight:800;">R${totalPrem.toLocaleString()}</div><div style="color:#fca5a5;font-size:10px;font-weight:700;margin-top:1px;">API R${totalAPI.toLocaleString()}</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>#</th><th>Advisor</th><th>Premium</th><th>API</th><th>vs Target</th></tr></thead><tbody>${premRows}</tbody></table></div></div>`+
     `<div class="team-stats-card"><div class="team-stats-hd" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">📋 ${periodLabel}</div><div style="color:#fff;font-size:14px;font-weight:700;">Most Cases</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#f5d98b;font-size:12px;font-weight:800;">${totalCases} cases</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>#</th><th>Advisor</th><th>Cases</th><th>vs Target</th></tr></thead><tbody>${caseRows}</tbody></table></div></div>`+
     `<a href="https://connect-me-cz7b.bolt.host/#/submission-trackers" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;background:#0d1f3c;border-radius:14px;color:#f5d98b;font-size:13px;font-weight:700;text-decoration:none;box-sizing:border-box;margin-top:2px;">📋 View Submissions on Connect Me <span style="font-size:16px;line-height:1;">→</span></a>`;
   // Manager daily pace table
@@ -1852,7 +1852,7 @@ function renderProdStats(data,period){
           const cNeed=_dRm>0&&_cg>0?(_cg/_dRm).toFixed(1):null;
           const pNeed=_dRm>0&&_pg>0?'R'+Math.ceil(_pg/_dRm).toLocaleString():null;
           const onTrack=_cg===0||(cNeed!=null&&_dEl>0&&parseFloat(cPace)>=parseFloat(cNeed));
-          const dot=`<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${_cg===0?'#16a34a':onTrack?'#c9922a':'#dc2626'};margin-right:4px;vertical-align:middle;flex-shrink:0;"></span>`;
+          const dot=`<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${_cg===0?'#16a34a':onTrack?'#A8001C':'#dc2626'};margin-right:4px;vertical-align:middle;flex-shrink:0;"></span>`;
           const n=_advisorNameMap[a.code]||a.name;const firstName=n.split(' ').pop();
           return`<tr><td style="padding:6px 8px;font-size:12px;font-weight:600;color:#0d1f3c;white-space:nowrap;">${dot}${firstName}</td>`+
             `<td style="padding:6px 8px;font-size:11px;color:#374151;text-align:center;">${a.actualCases||0}/${a.targetCases||0}</td>`+
@@ -1862,7 +1862,7 @@ function renderProdStats(data,period){
             `</tr>`;
         }).join('');
         _paceEl.style.display='block';
-        _paceEl.innerHTML=`<div class="team-stats-card"><div class="team-stats-hd" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">📅 ${_dRm} working day${_dRm!==1?'s':''} left</div><div style="color:#fff;font-size:14px;font-weight:700;">Daily Pace to Target</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#c4b5fd;font-size:10px;font-weight:700;">${_dEl} day${_dEl!==1?'s':''} elapsed</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>Advisor</th><th>Cases</th><th>Pace</th><th>Need/day</th><th>Prem/day</th></tr></thead><tbody>${_rows}</tbody></table></div></div>`;
+        _paceEl.innerHTML=`<div class="team-stats-card"><div class="team-stats-hd" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">📅 ${_dRm} working day${_dRm!==1?'s':''} left</div><div style="color:#fff;font-size:14px;font-weight:700;">Daily Pace to Target</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#fca5a5;font-size:10px;font-weight:700;">${_dEl} day${_dEl!==1?'s':''} elapsed</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>Advisor</th><th>Cases</th><th>Pace</th><th>Need/day</th><th>Prem/day</th></tr></thead><tbody>${_rows}</tbody></table></div></div>`;
       } else {
         _paceEl.style.display='none';
       }
@@ -1883,7 +1883,7 @@ function renderStatsManagerPreview(data){
     '<div style="display:flex;flex-direction:column;gap:6px;">'+
     advisors.sort((a,b)=>(_advisorNameMap[a.code]||a.name).localeCompare(_advisorNameMap[b.code]||b.name)).map(a=>{
       const cp=a.targetCases?Math.round(a.actualCases/a.targetCases*100):0;
-      const c=cp>=100?'#16a34a':cp>=70?'#c9922a':'#dc2626';
+      const c=cp>=100?'#16a34a':cp>=70?'#A8001C':'#dc2626';
       const displayName=_advisorNameMap[a.code]||a.name;
       return`<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 10px;background:#f9f9f9;border-radius:8px;"><div style="font-weight:700;color:#0d1f3c;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${displayName}</div><span style="font-weight:700;color:${c};white-space:nowrap;">${a.actualCases}/${a.targetCases}</span><span style="color:#6b7280;white-space:nowrap;">R${a.actualPremium.toLocaleString()}</span><button onclick="editAdvisorStats('${a.code}')" title="Edit" style="flex-shrink:0;background:#e0e7ff;border:none;border-radius:6px;cursor:pointer;padding:4px 8px;font-size:12px;color:#3730a3;font-weight:700;line-height:1;">✏️</button><button onclick="deleteAdvisorStats('${a.code}')" title="Delete" style="flex-shrink:0;background:#fee2e2;border:none;border-radius:6px;cursor:pointer;padding:4px 8px;font-size:12px;color:#dc2626;font-weight:700;line-height:1;">🗑️</button></div>`;
     }).join('')+'</div>';
@@ -1963,16 +1963,16 @@ function _renderYTDStatsInner(el){
   const myCard=my?`<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:stretch;">
     <div style="flex:1;text-align:center;padding:0 8px;"><div style="font-size:10px;color:#9ca3af;font-weight:700;text-transform:uppercase;margin-bottom:3px;">YTD Cases</div><div style="font-size:26px;font-weight:800;color:#0d1f3c;">${my.cases}</div><div style="font-size:10px;color:#6b7280;">#${myRankCases} of ${n}</div></div>
     <div style="width:1px;background:#f4f2ed;margin:0 4px;"></div>
-    <div style="flex:1;text-align:center;padding:0 8px;"><div style="font-size:10px;color:#9ca3af;font-weight:700;text-transform:uppercase;margin-bottom:3px;">YTD Premium</div><div style="font-size:20px;font-weight:800;color:#c9922a;">R${my.premium.toLocaleString()}</div><div style="font-size:10px;color:#6b7280;">#${myRankPrem} of ${n}</div></div>
+    <div style="flex:1;text-align:center;padding:0 8px;"><div style="font-size:10px;color:#9ca3af;font-weight:700;text-transform:uppercase;margin-bottom:3px;">YTD Premium</div><div style="font-size:20px;font-weight:800;color:#A8001C;">R${my.premium.toLocaleString()}</div><div style="font-size:10px;color:#6b7280;">#${myRankPrem} of ${n}</div></div>
   </div>`:'' ;
   const ytdTotalPrem=byPrem.reduce((s,a)=>s+a.premium,0);
   const ytdTotalAPI=Math.round(ytdTotalPrem/monthsElapsed*12);
   const ytdTotalCases=byCases.reduce((s,a)=>s+a.cases,0);
   const _inactiveTag='<span style="font-size:9px;font-weight:700;background:#f3f4f6;color:#6b7280;border:1px solid #d1d5db;border-radius:5px;padding:1px 5px;margin-left:4px;vertical-align:middle;">Inactive</span>';
-  const premRows=byPrem.map((a,i)=>{const isMe=a.code===currentUser.code;const api=Math.round(a.premium/monthsElapsed*12);return`<tr style="${a.inactive?'opacity:0.7;':isMe?'background:#fdf6ed;':''}"><td style="padding:7px 8px;font-size:13px;text-align:center;">${medals[i]||i+1}</td><td style="padding:7px 8px;font-size:12px;font-weight:${isMe?700:500};color:#0d1f3c;">${a.name}${isMe?' <span style="color:#f59e0b;">★</span>':''}${a.inactive?_inactiveTag:_newBadge(a.code)}</td><td style="padding:7px 8px;font-size:12px;font-weight:700;color:#c9922a;">R${a.premium.toLocaleString()}</td><td style="padding:7px 8px;font-size:11px;font-weight:600;color:#7c3aed;">R${api.toLocaleString()}</td></tr>`;}).join('');
+  const premRows=byPrem.map((a,i)=>{const isMe=a.code===currentUser.code;const api=Math.round(a.premium/monthsElapsed*12);return`<tr style="${a.inactive?'opacity:0.7;':isMe?'background:#fdf6ed;':''}"><td style="padding:7px 8px;font-size:13px;text-align:center;">${medals[i]||i+1}</td><td style="padding:7px 8px;font-size:12px;font-weight:${isMe?700:500};color:#0d1f3c;">${a.name}${isMe?' <span style="color:#f59e0b;">★</span>':''}${a.inactive?_inactiveTag:_newBadge(a.code)}</td><td style="padding:7px 8px;font-size:12px;font-weight:700;color:#A8001C;">R${a.premium.toLocaleString()}</td><td style="padding:7px 8px;font-size:11px;font-weight:600;color:#A8001C;">R${api.toLocaleString()}</td></tr>`;}).join('');
   const caseRows=byCases.map((a,i)=>{const isMe=a.code===currentUser.code;return`<tr style="${a.inactive?'opacity:0.7;':isMe?'background:#fdf6ed;':''}"><td style="padding:7px 8px;font-size:13px;text-align:center;">${medals[i]||i+1}</td><td style="padding:7px 8px;font-size:12px;font-weight:${isMe?700:500};color:#0d1f3c;">${a.name}${isMe?' <span style="color:#f59e0b;">★</span>':''}${a.inactive?_inactiveTag:_newBadge(a.code)}</td><td style="padding:7px 8px;font-size:12px;font-weight:700;color:#0d1f3c;">${a.cases}</td></tr>`;}).join('');
   el.innerHTML=`<div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">📅 ${yr} Year-to-Date</div>`+myCard+
-    `<div class="team-stats-card" style="margin-bottom:8px;"><div class="team-stats-hd" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1px;">💰 ${yr} YTD</div><div style="color:#fff;font-size:13px;font-weight:700;">Most Premiums</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#f5d98b;font-size:12px;font-weight:800;">R${ytdTotalPrem.toLocaleString()}</div><div style="color:#c4b5fd;font-size:10px;font-weight:700;margin-top:1px;">API R${ytdTotalAPI.toLocaleString()}</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>#</th><th>Advisor</th><th>Premium</th><th>API</th></tr></thead><tbody>${premRows}</tbody></table></div></div>`+
+    `<div class="team-stats-card" style="margin-bottom:8px;"><div class="team-stats-hd" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1px;">💰 ${yr} YTD</div><div style="color:#fff;font-size:13px;font-weight:700;">Most Premiums</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#f5d98b;font-size:12px;font-weight:800;">R${ytdTotalPrem.toLocaleString()}</div><div style="color:#fca5a5;font-size:10px;font-weight:700;margin-top:1px;">API R${ytdTotalAPI.toLocaleString()}</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>#</th><th>Advisor</th><th>Premium</th><th>API</th></tr></thead><tbody>${premRows}</tbody></table></div></div>`+
     `<div class="team-stats-card"><div class="team-stats-hd" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div style="color:#f5d98b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1px;">📋 ${yr} YTD</div><div style="color:#fff;font-size:13px;font-weight:700;">Most Cases</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:#f5d98b;font-size:12px;font-weight:800;">${ytdTotalCases} cases</div></div></div><div style="overflow-x:auto;"><table class="team-stats-tbl"><thead><tr><th>#</th><th>Advisor</th><th>Cases</th></tr></thead><tbody>${caseRows}</tbody></table></div></div>`;
   renderYTDTop3();
 }
@@ -2008,7 +2008,7 @@ function checkBonusEligibility(){
   html+=`<div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">${qLabel} ${yr} — My Eligibility</div>`;
   html+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">`;
   html+=`<div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border:1px solid #e5e7eb;"><div style="font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase;margin-bottom:3px;">Cases</div><div style="font-size:24px;font-weight:800;color:#0d1f3c;">${stats.cases}</div></div>`;
-  html+=`<div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border:1px solid #e5e7eb;"><div style="font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase;margin-bottom:3px;">API</div><div style="font-size:18px;font-weight:800;color:#c9922a;">R${stats.api.toLocaleString()}</div></div>`;
+  html+=`<div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border:1px solid #e5e7eb;"><div style="font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase;margin-bottom:3px;">API</div><div style="font-size:18px;font-weight:800;color:#A8001C;">R${stats.api.toLocaleString()}</div></div>`;
   html+=`</div>`;
   if(qual){
     html+=`<div style="background:#dcfce7;border-radius:8px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:10px;"><span style="font-size:22px;">🏆</span><div><div style="font-size:13px;font-weight:700;color:#166534;">${qual.label} — R${qual.bonus.toLocaleString()} Bonus</div><div style="font-size:11px;color:#16a34a;margin-top:1px;">Based on cases &amp; API — subject to quality metrics</div></div></div>`;
@@ -2052,7 +2052,7 @@ function renderBonusSummary(){
   } else {
     if(qualifying.length){
       html+=`<div style="font-size:10px;font-weight:700;color:#16a34a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">✅ Currently qualifying (${qualifying.length})</div>`;
-      html+=qualifying.map(r=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f0fdf4;border-radius:8px;margin-bottom:5px;border:1px solid #bbf7d0;flex-wrap:wrap;"><div style="flex:1;min-width:80px;font-size:12px;font-weight:700;color:#0d1f3c;">${r.name}</div><div style="font-size:11px;font-weight:700;color:#166534;">${r.qual.label}</div><div style="font-size:11px;color:#c9922a;font-weight:700;">R${r.qual.bonus.toLocaleString()}</div><div style="font-size:10px;color:#6b7280;">${r.stats.cases}c · R${r.stats.api.toLocaleString()} API</div></div>`).join('');
+      html+=qualifying.map(r=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f0fdf4;border-radius:8px;margin-bottom:5px;border:1px solid #bbf7d0;flex-wrap:wrap;"><div style="flex:1;min-width:80px;font-size:12px;font-weight:700;color:#0d1f3c;">${r.name}</div><div style="font-size:11px;font-weight:700;color:#166534;">${r.qual.label}</div><div style="font-size:11px;color:#A8001C;font-weight:700;">R${r.qual.bonus.toLocaleString()}</div><div style="font-size:10px;color:#6b7280;">${r.stats.cases}c · R${r.stats.api.toLocaleString()} API</div></div>`).join('');
     }
     const notYet=rows.filter(r=>!r.qual);
     if(notYet.length){
@@ -2104,7 +2104,7 @@ function _renderYTDTop3Inner(els){
   };
   const html=`<div class="full-card" style="margin-bottom:12px;padding:14px 0 0;overflow:hidden;">
     <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px;padding:0 14px;">
-      <div style="width:3px;height:14px;background:#c9922a;border-radius:2px;"></div>
+      <div style="width:3px;height:14px;background:#A8001C;border-radius:2px;"></div>
       <div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:1px;">📅 ${yr} Year-to-Date Leaders</div>
     </div>
     <div class="podium-wrap">
@@ -2120,7 +2120,7 @@ function _renderYTDTop3Inner(els){
 let _inboxUnsub=null, _sentUnsub=null, _chatListUnsub=null, _chatThreadUnsub=null, _precanUnsub=null;
 let _sentMsgs=[];
 let _currentChatId=null, _currentChatPartner=null;
-const CHAT_COLORS=['#0d1f3c','#1b4f8a','#c9922a','#059669','#7c3aed','#be185d','#0891b2','#dc2626'];
+const CHAT_COLORS=['#0d1f3c','#1b4f8a','#A8001C','#059669','#A8001C','#be185d','#A8001C','#dc2626'];
 function chatColor(code){let h=0;for(let i=0;i<code.length;i++)h=(h*31+code.charCodeAt(i))%CHAT_COLORS.length;return CHAT_COLORS[h];}
 
 function startPrecanListener(){
@@ -2227,7 +2227,7 @@ function renderUnreadList(){
       return bT-aT;
     });
   if(!msgs.length){el.innerHTML='<div style="text-align:center;color:#9ca3af;font-size:13px;padding:32px 16px;">✅ All caught up — no unread notifications.</div>';return;}
-  const markAllBtn=`<div style="padding:8px 14px;border-bottom:1px solid #f4f2ed;"><button onclick="markAllInboxRead()" style="font-size:11px;font-weight:700;color:#c9922a;background:none;border:none;cursor:pointer;padding:0;">Mark all as read</button></div>`;
+  const markAllBtn=`<div style="padding:8px 14px;border-bottom:1px solid #f4f2ed;"><button onclick="markAllInboxRead()" style="font-size:11px;font-weight:700;color:#A8001C;background:none;border:none;cursor:pointer;padding:0;">Mark all as read</button></div>`;
   const typeIcon={notice:'📢',stats:'📊',message:'✉️',chat:'💬',reminder:'🗓️'};
   const _allUsers=getUsers();
   el.innerHTML=msgs.map(m=>{
@@ -2246,7 +2246,7 @@ function renderUnreadList(){
     return`<div class="inbox-item unread${chatFrom?' chat-tap':''}" onclick="readUnreadItem('${m.id}',this,'${chatFrom}','${chatFromName}')" style="cursor:pointer;">
       ${avatarHtml}
       <div class="inbox-meta">
-        <div class="inbox-title">${m.title||'Notification'}${chatFrom?' <span style="font-size:9px;color:#7c3aed;font-weight:700;margin-left:4px;">TAP TO REPLY</span>':''}</div>
+        <div class="inbox-title">${m.title||'Notification'}${chatFrom?' <span style="font-size:9px;color:#A8001C;font-weight:700;margin-left:4px;">TAP TO REPLY</span>':''}</div>
         ${m.body?`<div class="inbox-body">${m.body}</div>`:''}
         <div class="inbox-time">${m.fromName||'System'} · ${timeStr}</div>
       </div>
@@ -2361,7 +2361,7 @@ function renderInboxList(){
     return`<div class="inbox-item${unread?' unread':''}${chatFrom?' chat-tap':''}" onclick="readInboxItem('${m.id}',this,'${chatFrom}','${chatFromName}')" style="${chatFrom?'cursor:pointer;':''}" title="${chatFrom?'Tap to open conversation':''}">
       ${avatarHtml}
       <div class="inbox-meta">
-        <div class="inbox-title">${m.title||'Notification'}${chatFrom?' <span style="font-size:9px;color:#7c3aed;font-weight:700;margin-left:4px;">TAP TO REPLY</span>':''}</div>
+        <div class="inbox-title">${m.title||'Notification'}${chatFrom?' <span style="font-size:9px;color:#A8001C;font-weight:700;margin-left:4px;">TAP TO REPLY</span>':''}</div>
         ${m.body?`<div class="inbox-body">${m.body}</div>`:''}
         <div class="inbox-time">${m.fromName||'System'} · ${timeStr}</div>
       </div>
@@ -2632,7 +2632,7 @@ function renderChatMessages(msgs){
         :`<div style="width:26px;height:26px;border-radius:50%;background:${chatColor(m.from||'X')};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:6px;align-self:flex-end;">${senderInitialChat}</div>`
       :'';
     const seenByPartner=mine&&(m.readBy||[]).includes(_currentChatPartner?.code);
-    const tickHtml=mine?`<span style="color:${seenByPartner?'#c9922a':'#9ca3af'};font-size:10px;margin-left:3px;">${seenByPartner?'✓✓':'✓'}</span>`:'';
+    const tickHtml=mine?`<span style="color:${seenByPartner?'#A8001C':'#9ca3af'};font-size:10px;margin-left:3px;">${seenByPartner?'✓✓':'✓'}</span>`:'';
     const reactions=m.reactions||{};
     const reactionHtml=Object.entries(reactions).filter(([,u])=>u?.length>0).map(([emoji,users])=>`<button class="chat-reaction-chip${users.includes(currentUser.code)?' mine':''}" onclick="toggleReactionOnMsg('${m.id}','${emoji}')">${emoji} <span style="font-size:11px;">${users.length}</span></button>`).join('');
     const msgId=m.id;
@@ -3086,7 +3086,7 @@ async function renderLOATracker(type){
   const statDefs=[['all','Clients',total,'#0d1f3c'],['newbiz','New Business',newBizCount,newBizCount?'#92400e':'#6b7280'],['emailspending','Emails Pending',emailsPending,emailsPending?'#dc2626':'#6b7280'],['awaiting',awaitingLabel,contractsPending,contractsPending?'#d97706':'#6b7280'],['done',doneLabel,fullyDone,'#16a34a']];
   const summaryHtml=`
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
-      ${statDefs.map(([fkey,lbl,val,clr])=>{const act=_ltStatusFilter===fkey;return`<div onclick="ltSetStatusFilter('${fkey}','${type}')" style="background:${act?'#f0f4ff':'#fff'};border:${act?`2px solid ${clr}`:'1px solid #e5e7eb'};border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer;user-select:none;"><div style="font-size:20px;font-weight:800;color:${clr};">${val}</div><div style="font-size:10px;color:${act?clr:'#6b7280'};font-weight:600;margin-top:2px;">${lbl}</div></div>`;}).join('')}
+      ${statDefs.map(([fkey,lbl,val,clr])=>{const act=_ltStatusFilter===fkey;return`<div onclick="ltSetStatusFilter('${fkey}','${type}')" style="background:${act?'#fef9ec':'#fff'};border:${act?`2px solid ${clr}`:'1px solid #e5e7eb'};border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer;user-select:none;"><div style="font-size:20px;font-weight:800;color:${clr};">${val}</div><div style="font-size:10px;color:${act?clr:'#6b7280'};font-weight:600;margin-top:2px;">${lbl}</div></div>`;}).join('')}
     </div>
     <div style="margin-bottom:14px;">
       <button onclick="showLTAddForm(null,'${type}')" style="width:100%;padding:11px;background:${isRefund?'#92400e':'#0d1f3c'};color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">${addLabel}</button>
@@ -3222,8 +3222,8 @@ function showLTAddForm(caseId,defaultType){
     <div style="margin-bottom:12px;">
       <div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">Email Type</div>
       <div style="display:flex;gap:8px;">
-        <button id="ltTypeSched" onclick="ltAddSetType('schedule')" style="flex:1;padding:8px;border-radius:8px;border:2px solid ${_initTypeSched?'#0d1f3c':'#e5e7eb'};background:${_initTypeSched?'#f0f4ff':'#fff'};color:${_initTypeSched?'#0d1f3c':'#9ca3af'};font-size:11px;font-weight:700;cursor:pointer;">📋 Schedule Request</button>
-        <button id="ltTypeRefund" onclick="ltAddSetType('refund')" style="flex:1;padding:8px;border-radius:8px;border:2px solid ${_initTypeSched?'#e5e7eb':'#c9922a'};background:${_initTypeSched?'#fff':'#fffbeb'};color:${_initTypeSched?'#9ca3af':'#c9922a'};font-size:11px;font-weight:700;cursor:pointer;">💰 Refund Request</button>
+        <button id="ltTypeSched" onclick="ltAddSetType('schedule')" style="flex:1;padding:8px;border-radius:8px;border:2px solid ${_initTypeSched?'#0d1f3c':'#e5e7eb'};background:${_initTypeSched?'#fef9ec':'#fff'};color:${_initTypeSched?'#0d1f3c':'#9ca3af'};font-size:11px;font-weight:700;cursor:pointer;">📋 Schedule Request</button>
+        <button id="ltTypeRefund" onclick="ltAddSetType('refund')" style="flex:1;padding:8px;border-radius:8px;border:2px solid ${_initTypeSched?'#e5e7eb':'#A8001C'};background:${_initTypeSched?'#fff':'#fffbeb'};color:${_initTypeSched?'#9ca3af':'#A8001C'};font-size:11px;font-weight:700;cursor:pointer;">💰 Refund Request</button>
       </div>
     </div>`;
   const selCount=window._ltAddSelFsps.size;
@@ -3238,7 +3238,7 @@ function showLTAddForm(caseId,defaultType){
       <textarea id="ltNotes" rows="2" placeholder="General notes about this case…" style="width:100%;padding:7px 8px;font-size:12px;border:1px solid #e5e7eb;border-radius:7px;background:#f9f9f9;box-sizing:border-box;resize:vertical;">${v(existing?.notes)}</textarea>
     </div>
     <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;padding:8px 10px;background:#fef9ec;border:1px solid #f5d98b;border-radius:8px;">
-      <input type="checkbox" id="ltNewBiz" ${existing?.isNewBusiness?'checked':''} onchange="ltToggleNewBiz(this.checked)" style="width:16px;height:16px;accent-color:#c9922a;cursor:pointer;"/>
+      <input type="checkbox" id="ltNewBiz" ${existing?.isNewBusiness?'checked':''} onchange="ltToggleNewBiz(this.checked)" style="width:16px;height:16px;accent-color:#A8001C;cursor:pointer;"/>
       <span style="font-size:12px;font-weight:700;color:#92400e;">🆕 New Business — no existing policies (prospect only, no email)</span>
     </label>
     <div id="ltCompaniesSection" style="${existing?.isNewBusiness?'display:none':''}">
@@ -3354,8 +3354,8 @@ function ltAddSetType(type){
   window._ltAddType=type;
   const s=document.getElementById('ltTypeSched');
   const r=document.getElementById('ltTypeRefund');
-  if(s){s.style.border=type==='schedule'?'2px solid #0d1f3c':'2px solid #e5e7eb';s.style.background=type==='schedule'?'#f0f4ff':'#fff';s.style.color=type==='schedule'?'#0d1f3c':'#9ca3af';}
-  if(r){r.style.border=type==='refund'?'2px solid #c9922a':'2px solid #e5e7eb';r.style.background=type==='refund'?'#fffbeb':'#fff';r.style.color=type==='refund'?'#c9922a':'#9ca3af';}
+  if(s){s.style.border=type==='schedule'?'2px solid #0d1f3c':'2px solid #e5e7eb';s.style.background=type==='schedule'?'#fef9ec':'#fff';s.style.color=type==='schedule'?'#0d1f3c':'#9ca3af';}
+  if(r){r.style.border=type==='refund'?'2px solid #A8001C':'2px solid #e5e7eb';r.style.background=type==='refund'?'#fffbeb':'#fff';r.style.color=type==='refund'?'#A8001C':'#9ca3af';}
 }
 
 function ltSaveForm(){
@@ -3492,10 +3492,10 @@ function renderPdfEditor(){
   if(!el)return;
   _pdfEdFile=null;_pdfEdDeleted=new Set();_pdfEdPageCount=0;
   el.innerHTML=`
-    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#075985;line-height:1.6;">
+    <div style="background:#fef9ec;border:1px solid #fca5a5;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#5c0007;line-height:1.6;">
       <strong>How to use:</strong> Upload a PDF — each page shows as a preview. Tap any page to mark it for removal (it turns red). Tap again to keep it. Then tap <strong>Save PDF</strong> to download the edited file.
     </div>
-    <div onclick="document.getElementById('pdfEdInput').click()" ondragover="event.preventDefault();this.style.borderColor='#c9922a'" ondragleave="this.style.borderColor='#e5e7eb'" ondrop="pdfEdHandleDrop(event)" style="border:2px dashed #e5e7eb;border-radius:16px;padding:32px 20px;text-align:center;cursor:pointer;background:#fafafa;margin-bottom:16px;transition:border-color .2s;">
+    <div onclick="document.getElementById('pdfEdInput').click()" ondragover="event.preventDefault();this.style.borderColor='#A8001C'" ondragleave="this.style.borderColor='#e5e7eb'" ondrop="pdfEdHandleDrop(event)" style="border:2px dashed #e5e7eb;border-radius:16px;padding:32px 20px;text-align:center;cursor:pointer;background:#fafafa;margin-bottom:16px;transition:border-color .2s;">
       <div style="font-size:36px;margin-bottom:8px;">✂️</div>
       <div style="font-size:14px;font-weight:700;color:#0d1f3c;margin-bottom:4px;">Tap to choose a PDF</div>
       <div style="font-size:12px;color:#9ca3af;">or drag and drop it here</div>
@@ -3710,7 +3710,7 @@ function showRefundEmailBuilder(){
         <div><label style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px;">Date</label><input id="refundDate" type="date" style="width:100%;padding:7px 9px;font-size:12px;border:1px solid #e5e7eb;border-radius:7px;background:#f9f9f9;box-sizing:border-box;"/></div>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <select id="refundCompanySelect" style="flex:1;padding:8px 10px;font-size:13px;border:1px solid #e5e7eb;border-radius:8px;background:#f9f9f9;color:#1a1a2e;">
+        <select id="refundCompanySelect" style="flex:1;padding:8px 10px;font-size:13px;border:1px solid #e5e7eb;border-radius:8px;background:#f9f9f9;color:#0f0f0f;">
           <option value="">Select company…</option>
           ${INSURER_LIST.filter(n=>n!=='Other').map(n=>`<option value="${n}">${n}</option>`).join('')}
         </select>
@@ -3720,7 +3720,7 @@ function showRefundEmailBuilder(){
       <div id="refundCountNote" style="font-size:11px;color:#9ca3af;text-align:center;margin-bottom:12px;">No companies selected yet.</div>
       <div style="display:flex;gap:8px;">
         <button onclick="closeRefundBuilder()" style="flex:1;padding:9px;background:#f4f2ed;color:#374151;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Cancel</button>
-        <button id="refundGenerateBtn" onclick="generateRefundEmail()" style="flex:2;padding:9px;background:#c9922a;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;opacity:.45;pointer-events:none;">Generate Email</button>
+        <button id="refundGenerateBtn" onclick="generateRefundEmail()" style="flex:2;padding:9px;background:#A8001C;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;opacity:.45;pointer-events:none;">Generate Email</button>
       </div>
     </div>`;
   overlay.addEventListener('click',e=>{if(e.target===overlay)closeRefundBuilder();});
@@ -3852,7 +3852,7 @@ function showScheduleEmailBuilder(){
         <div><label style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px;">Date</label><input id="schedDate" type="date" style="width:100%;padding:7px 9px;font-size:12px;border:1px solid #e5e7eb;border-radius:7px;background:#f9f9f9;box-sizing:border-box;"/></div>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <select id="schedCompanySelect" style="flex:1;padding:8px 10px;font-size:13px;border:1px solid #e5e7eb;border-radius:8px;background:#f9f9f9;color:#1a1a2e;">
+        <select id="schedCompanySelect" style="flex:1;padding:8px 10px;font-size:13px;border:1px solid #e5e7eb;border-radius:8px;background:#f9f9f9;color:#0f0f0f;">
           <option value="">Select company…</option>
           ${INSURER_LIST.filter(n=>n!=='Other').map(n=>`<option value="${n}">${n}</option>`).join('')}
         </select>
@@ -4748,7 +4748,7 @@ function openSchedModal(editIdx){
     <div style="margin-top:14px;">
       <div style="font-size:11px;font-weight:700;color:#0d1f3c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Companies insured with</div>
       <div id="compRowsContainer">${compRows}</div>
-      <button onclick="addCompRow()" style="font-size:12px;font-weight:600;color:#0d1f3c;background:#f4f2ed;border:1px dashed #c9922a;border-radius:8px;padding:7px 14px;cursor:pointer;width:100%;margin-top:4px;">+ Add another company</button>
+      <button onclick="addCompRow()" style="font-size:12px;font-weight:600;color:#0d1f3c;background:#f4f2ed;border:1px dashed #A8001C;border-radius:8px;padding:7px 14px;cursor:pointer;width:100%;margin-top:4px;">+ Add another company</button>
     </div>
     <div class="field" style="margin-top:12px;"><label>Deal Status</label>
       <select id="sc_dealStatus" style="width:100%;padding:8px 10px;font-size:13px;border:1px solid #e5e7eb;border-radius:8px;background:#f9f9f9;">
@@ -5179,7 +5179,7 @@ function _buildNoticeCard(n,isOps,allComments,isArchived){
     <div class="notice-card-hdr">
       <span class="notice-type-icon">${NOTICE_ICONS[n.type]||'📌'}</span>
       <div class="notice-title">${n.title}</div>
-      ${!isArchived?`<button class="notice-dismiss" onclick="dismissNotice('${n.id}')" title="Mark as read" style="font-size:10px;padding:3px 8px;border-radius:8px;border:1px solid #d1d5db;background:#f9f9f9;color:#6b7280;cursor:pointer;font-weight:600;white-space:nowrap;">✓ Read</button>`:`<button onclick="unreadNotice('${n.id}')" title="Mark as unread" style="font-size:10px;padding:3px 8px;border-radius:8px;border:1px solid #bae6fd;background:#f0f9ff;color:#0369a1;cursor:pointer;font-weight:600;white-space:nowrap;">↩ Unread</button>`}
+      ${!isArchived?`<button class="notice-dismiss" onclick="dismissNotice('${n.id}')" title="Mark as read" style="font-size:10px;padding:3px 8px;border-radius:8px;border:1px solid #d1d5db;background:#f9f9f9;color:#6b7280;cursor:pointer;font-weight:600;white-space:nowrap;">✓ Read</button>`:`<button onclick="unreadNotice('${n.id}')" title="Mark as unread" style="font-size:10px;padding:3px 8px;border-radius:8px;border:1px solid #fca5a5;background:#fef9ec;color:#0369a1;cursor:pointer;font-weight:600;white-space:nowrap;">↩ Unread</button>`}
     </div>
     ${n.body?`<div class="notice-body-text">${n.body}</div>`:''}
     ${n.link?`<a class="notice-link-btn" href="${n.link}" target="_blank" rel="noopener noreferrer">🔗 Open link</a>`:''}
@@ -5679,13 +5679,13 @@ function bgtRenderOverview(){
   const badge=document.getElementById('bgt-att-count');
   if(badge){badge.textContent=attCount;badge.style.display=attCount>0?'inline':'none';}
   const ratio=totalInc>0?Math.min((totalExp/totalInc)*100,100):0;
-  const barColor=ratio>90?'#ff6b6b':ratio>70?'#ffd166':'#c9f264';
+  const barColor=ratio>90?'#ff6b6b':ratio>70?'#ffd166':'#fca5a5';
 
   el.innerHTML=`
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-bottom:1rem;">
-      <div class="bgt-card" style="border-top:2px solid #c9f264;">
+      <div class="bgt-card" style="border-top:2px solid #fca5a5;">
         <div class="bgt-card-label">Income Received</div>
-        <div class="bgt-card-value" style="color:#c9f264;">${bgtFmt(totalInc)}</div>
+        <div class="bgt-card-value" style="color:#fca5a5;">${bgtFmt(totalInc)}</div>
         <div style="font-size:.72rem;color:#6b7280;margin-top:.3rem;">Projected: ${bgtFmt(projInc)}</div>
       </div>
       <div class="bgt-card" style="border-top:2px solid #ff6b6b;">
@@ -5801,7 +5801,7 @@ function bgtRenderIncome(){
       <div style="font-size:.88rem;">${i.name}</div>
       <div style="font-family:\'DM Mono\',monospace;font-size:.62rem;color:#6b7280;">${i.type}</div>
     </div><div style="display:flex;align-items:center;gap:.5rem;">
-      <span style="font-family:\'DM Mono\',monospace;color:#c9f264;">${bgtFmt(i.amount)}</span>
+      <span style="font-family:\'DM Mono\',monospace;color:#fca5a5;">${bgtFmt(i.amount)}</span>
       <select class="bgt-select" onchange="bgtUpdateIncomeStatus('${i.id}',this.value)">
         <option value="paid" ${i.status==='paid'?'selected':''}>Received ✓</option>
         <option value="pending" ${i.status==='pending'?'selected':''}>Pending</option>
@@ -5812,7 +5812,7 @@ function bgtRenderIncome(){
   });
   html+=`<div class="bgt-row" style="background:#1e2026;">
     <span style="font-weight:600;font-size:.85rem;">Total</span>
-    <span style="font-family:\'DM Mono\',monospace;color:#c9f264;">${bgtFmt(total)} <span style="color:#6b7280;font-size:.75rem;">· Received: ${bgtFmt(received)}</span></span>
+    <span style="font-family:\'DM Mono\',monospace;color:#fca5a5;">${bgtFmt(total)} <span style="color:#6b7280;font-size:.75rem;">· Received: ${bgtFmt(received)}</span></span>
   </div></div>`;
   html+=`<div class="bgt-section">Add income source</div>
   <div class="bgt-form-grid">
@@ -6224,7 +6224,7 @@ function _renderTop3Inner(el){
   el.innerHTML=`
     <div class="full-card" style="margin-bottom:12px;padding:14px 0 0;overflow:hidden;">
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px;padding:0 14px;">
-        <div style="width:3px;height:14px;background:#c9922a;border-radius:2px;"></div>
+        <div style="width:3px;height:14px;background:#A8001C;border-radius:2px;"></div>
         <div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:1px;">🏆 Advisors of the Month — ${label}</div>
       </div>
       <div class="podium-wrap">
@@ -6329,7 +6329,7 @@ function showBriefBlowup(type){
         </div>`;
       }).join('');
       return `<div style="margin-bottom:6px;${allPast?'opacity:.45;':''}">
-        <div style="font-size:10px;font-weight:700;color:#c9922a;text-transform:uppercase;letter-spacing:.5px;padding:3px 0 3px 0;border-bottom:1px solid #f3f4f6;">${salaryMonthLabel(salMo)}</div>
+        <div style="font-size:10px;font-weight:700;color:#A8001C;text-transform:uppercase;letter-spacing:.5px;padding:3px 0 3px 0;border-bottom:1px solid #f3f4f6;">${salaryMonthLabel(salMo)}</div>
         ${runsHtml}
       </div>`;
     }).join('');
@@ -6347,7 +6347,7 @@ function showBriefBlowup(type){
       return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:7px;margin-bottom:3px;${isActive?'background:#fef3c7;border:1.5px solid #f59e0b;':isPast?'opacity:.3;background:#f9fafb;':'background:#f8f7f4;'}">
         <div>
           <span style="font-size:12px;font-weight:${isActive?700:500};color:${isActive?'#92400e':'#0d1f3c'};">${cutLabel} at 20:00</span>
-          ${isActive?'<span style="font-size:10px;font-weight:700;color:#c9922a;margin-left:5px;">← now</span>':''}
+          ${isActive?'<span style="font-size:10px;font-weight:700;color:#A8001C;margin-left:5px;">← now</span>':''}
           <div style="font-size:10px;color:#9ca3af;">opens ${openLabel}</div>
         </div>
         <span style="font-size:10px;color:#9ca3af;flex-shrink:0;margin-left:8px;">${weeks}w</span>
@@ -6386,13 +6386,13 @@ function showBriefBlowup(type){
         </div>`;
       }).join('');
       return`<div style="margin-bottom:12px;">
-        <div style="font-size:10px;font-weight:700;color:#c9922a;text-transform:uppercase;letter-spacing:.5px;padding:4px 0;border-bottom:1px solid #f3f4f6;margin-bottom:6px;">${MONTHS[mo]} ${yr}</div>
+        <div style="font-size:10px;font-weight:700;color:#A8001C;text-transform:uppercase;letter-spacing:.5px;padding:4px 0;border-bottom:1px solid #f3f4f6;margin-bottom:6px;">${MONTHS[mo]} ${yr}</div>
         ${datesHtml}
       </div>`;
     };
     const nm=cm===11?0:cm+1,ny=cm===11?cy+1:cy;
     rows=_renderMonth(cy,cm)+_renderMonth(ny,nm);
-    rows+=`<div style="margin-top:4px;padding:8px 10px;background:#f0f9ff;border-radius:8px;font-size:11px;color:#075985;">Dates falling on Sunday are moved to the preceding Friday (adj). Ensure all debit orders are active before each date.</div>`;
+    rows+=`<div style="margin-top:4px;padding:8px 10px;background:#fef9ec;border-radius:8px;font-size:11px;color:#5c0007;">Dates falling on Sunday are moved to the preceding Friday (adj). Ensure all debit orders are active before each date.</div>`;
 
   } else if(type==='tomorrow'){
     const isOps=currentUser&&(currentUser.isManager||currentUser.isOps);
@@ -6401,9 +6401,9 @@ function showBriefBlowup(type){
     title=`📅 Tomorrow — ${DAYS_SHORT[tomorrow.getDay()]}, ${tomorrow.getDate()} ${MONTHS[tomorrow.getMonth()]}`;
     const evs=diaryGetEvents().filter(e=>e.date===tKey&&(isOps||(e.advisorCode===currentUser?.code||e.advisorCode==='ALL'))).sort((a,b)=>(a.startTime||'99:99').localeCompare(b.startTime||'99:99'));
     if(evs.length){
-      rows=evs.map(ev=>`<div style="background:#f8f7f4;border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #c9922a;">
+      rows=evs.map(ev=>`<div style="background:#f8f7f4;border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #A8001C;">
         <div style="font-size:13px;font-weight:700;color:#0d1f3c;">${ev.title}</div>
-        ${ev.startTime?`<div style="font-size:12px;color:#c9922a;margin-top:3px;">🕐 ${ev.startTime.slice(0,5)}${ev.endTime?' – '+ev.endTime.slice(0,5):''}</div>`:''}
+        ${ev.startTime?`<div style="font-size:12px;color:#A8001C;margin-top:3px;">🕐 ${ev.startTime.slice(0,5)}${ev.endTime?' – '+ev.endTime.slice(0,5):''}</div>`:''}
         ${isOps&&ev.advisorName?`<div style="font-size:11px;color:#6b7280;margin-top:2px;">👤 ${ev.advisorName}</div>`:''}
         ${ev.location?`<div style="font-size:11px;color:#6b7280;margin-top:2px;">📍 ${ev.location}</div>`:''}
         ${ev.notes?`<div style="font-size:11px;color:#6b7280;margin-top:4px;line-height:1.4;border-top:1px solid #e8e4db;padding-top:4px;">${ev.notes}</div>`:''}
@@ -6447,7 +6447,7 @@ function renderDailyBrief(){
   const cutoff=new Date(+cutoffParts[0],+cutoffParts[1]-1,+cutoffParts[2],20,0,0);
   const daysLeft=Math.ceil((cutoff-today)/(86400000));
   const prodText=daysLeft<=0?'<b>Production cut-off TODAY at 20:00</b> — all cases must be on Connect Me':daysLeft===1?'<b>Production cut-off TOMORROW at 20:00</b> — final cases must be submitted today':`<b>Production cut-off in ${daysLeft} days</b> — ${cutoff.getDate()} ${MONTHS[cutoff.getMonth()]}`;
-  items.push({icon:'📋',onclick:`showBriefBlowup('prod')`,text:prodText+' <span style="font-size:10px;color:#c9922a;font-weight:600;">View all ›</span>'});
+  items.push({icon:'📋',onclick:`showBriefBlowup('prod')`,text:prodText+' <span style="font-size:10px;color:#A8001C;font-weight:600;">View all ›</span>'});
 
   // Collection / pay-date reminder — show within 7 days, always clickable for full schedule
   const _npd=getNextPayDate();
@@ -6458,7 +6458,7 @@ function renderDailyBrief(){
       ?`<b>Collection day today — ${_npd.day}th</b> — debit orders running. Confirm all orders are active and loaded.`
       :_npdDays===1?`<b>Collection tomorrow — ${_npd.day}th</b> — remind clients to ensure funds are available.`
       :`<b>Collection in ${_npdDays} day${_npdDays!==1?'s':''} — ${_npd.day}th</b> — remind clients to ensure funds are available.`;
-    items.push({icon:'💰',onclick:`showBriefBlowup('collection')`,text:_npdText+' <span style="font-size:10px;color:#c9922a;font-weight:600;">View all ›</span>'});
+    items.push({icon:'💰',onclick:`showBriefBlowup('collection')`,text:_npdText+' <span style="font-size:10px;color:#A8001C;font-weight:600;">View all ›</span>'});
   }
 
   // Today's diary appointments — ops/manager see all, advisors see only their own
@@ -6468,10 +6468,10 @@ function renderDailyBrief(){
   if(todayEvs.length){
     const _MAX=5,_rest=todayEvs.length-_MAX;
     const _apptRows=todayEvs.slice(0,_MAX).map(e=>`<div style="display:flex;gap:6px;align-items:baseline;padding:2px 0;border-bottom:1px solid #f4f2ed;">${e.startTime?`<span style="font-size:11px;font-weight:700;color:#6b7280;min-width:38px;flex-shrink:0;">${e.startTime.slice(0,5)}</span>`:'<span style="min-width:38px;flex-shrink:0;"></span>'}<span style="font-size:12px;color:#374151;line-height:1.4;">${isOps?`<span style="color:#0d1f3c;font-weight:600;">${e.advisorName}</span> — `:''}<span style="color:#1f2937;">${e.title}</span></span></div>`).join('');
-    const _moreHtml=_rest>0?`<div style="font-size:11px;color:#9ca3af;padding-top:4px;">+${_rest} more — <span style="color:#c9922a;font-weight:600;">view calendar</span></div>`:'';
-    items.push({icon:'🗓️',onclick:`showPage('termcal')`,text:`<b>${todayEvs.length} appointment${todayEvs.length>1?'s':''} today</b> <span style="font-size:10px;color:#c9922a;font-weight:600;float:right;">View all ›</span><div style="margin-top:6px;">${_apptRows}${_moreHtml}</div>`});
+    const _moreHtml=_rest>0?`<div style="font-size:11px;color:#9ca3af;padding-top:4px;">+${_rest} more — <span style="color:#A8001C;font-weight:600;">view calendar</span></div>`:'';
+    items.push({icon:'🗓️',onclick:`showPage('termcal')`,text:`<b>${todayEvs.length} appointment${todayEvs.length>1?'s':''} today</b> <span style="font-size:10px;color:#A8001C;font-weight:600;float:right;">View all ›</span><div style="margin-top:6px;">${_apptRows}${_moreHtml}</div>`});
   } else {
-    items.push({icon:'🗓️',text:`No appointments for today. <span onclick="showPage('termcal')" style="color:#c9922a;font-weight:600;cursor:pointer;text-decoration:underline;">📅 Add an appointment</span>`});
+    items.push({icon:'🗓️',text:`No appointments for today. <span onclick="showPage('termcal')" style="color:#A8001C;font-weight:600;cursor:pointer;text-decoration:underline;">📅 Add an appointment</span>`});
   }
   // Tomorrow's diary appointments — clickable to open Herd Calendar
   const tomorrow=new Date(today);tomorrow.setDate(d+1);
@@ -6480,8 +6480,8 @@ function renderDailyBrief(){
   const tmrwSlice=tmrwEvs.slice(0,3);
   if(tmrwSlice.length){
     const _tmrwRows=tmrwSlice.map(e=>`<div style="display:flex;gap:6px;align-items:baseline;padding:2px 0;border-bottom:1px solid #f4f2ed;">${e.startTime?`<span style="font-size:11px;font-weight:700;color:#6b7280;min-width:38px;flex-shrink:0;">${e.startTime.slice(0,5)}</span>`:'<span style="min-width:38px;flex-shrink:0;"></span>'}<span style="font-size:12px;color:#374151;">${isOps?`<span style="color:#0d1f3c;font-weight:600;">${e.advisorName}</span> — `:''}<span style="color:#1f2937;">${e.title}</span></span></div>`).join('');
-    const _tmrwMore=tmrwEvs.length>3?`<div style="font-size:11px;color:#9ca3af;padding-top:4px;">+${tmrwEvs.length-3} more — <span style="color:#c9922a;font-weight:600;">view calendar</span></div>`:'';
-    items.push({icon:'🔮',onclick:`showBriefBlowup('tomorrow')`,text:`<b>Tomorrow</b> <span style="font-size:10px;color:#c9922a;font-weight:600;float:right;">View all ›</span><div style="margin-top:6px;">${_tmrwRows}${_tmrwMore}</div>`});
+    const _tmrwMore=tmrwEvs.length>3?`<div style="font-size:11px;color:#9ca3af;padding-top:4px;">+${tmrwEvs.length-3} more — <span style="color:#A8001C;font-weight:600;">view calendar</span></div>`:'';
+    items.push({icon:'🔮',onclick:`showBriefBlowup('tomorrow')`,text:`<b>Tomorrow</b> <span style="font-size:10px;color:#A8001C;font-weight:600;float:right;">View all ›</span><div style="margin-top:6px;">${_tmrwRows}${_tmrwMore}</div>`});
   } else {
     items.push({icon:'🔮',onclick:`showBriefBlowup('tomorrow')`,text:`<b>Nothing scheduled for tomorrow</b> — tap to add`});
   }
@@ -6506,7 +6506,7 @@ function renderDailyBrief(){
     const myRefs=getReferrals().filter(r=>r.advisorCode===currentUser.code&&(r.status==='pipeline'||r.status==='contacted'));
     const staleThreshold=Date.now()-3*86400000;
     const staleCount=myRefs.filter(r=>{const lastAct=r.contacts?.length?Math.max(...r.contacts.map(c=>new Date(c.datetime).getTime())):new Date(r.createdAt||0).getTime();return lastAct<staleThreshold;}).length;
-    if(staleCount)items.push({icon:'🔗',onclick:`showPage('referrals')`,text:`<b>${staleCount} referral${staleCount>1?'s':''}</b> with no follow-up in 3+ days — <span style="color:#c9922a;font-weight:600;text-decoration:underline;">action them now →</span>`});
+    if(staleCount)items.push({icon:'🔗',onclick:`showPage('referrals')`,text:`<b>${staleCount} referral${staleCount>1?'s':''}</b> with no follow-up in 3+ days — <span style="color:#A8001C;font-weight:600;text-decoration:underline;">action them now →</span>`});
   }
 
   // Day of week motivation
@@ -6618,9 +6618,9 @@ function renderHubPaymentReminder(){
   if(!next.isToday&&daysLeft>3){el.innerHTML='';checkRemindersVisible();return;}
   const isToday=next.isToday||daysLeft===0;
   const soon=daysLeft<=2&&!isToday;
-  const bg=isToday?'#fef2f2':soon?'#fef3c7':'#f0f9ff';
-  const border=isToday?'#dc2626':soon?'#d97706':'#0891b2';
-  const titleColor=isToday?'#dc2626':soon?'#92400e':'#075985';
+  const bg=isToday?'#fef2f2':soon?'#fef3c7':'#fef9ec';
+  const border=isToday?'#dc2626':soon?'#d97706':'#A8001C';
+  const titleColor=isToday?'#dc2626':soon?'#92400e':'#5c0007';
   const subColor=isToday?'#991b1b':soon?'#b45309':'#0369a1';
   const title=isToday
     ?`💰 Collection day — ${next.day}th`
@@ -6835,14 +6835,14 @@ function renderDirectory(){
     const users=getUsers();
     const advisors=Object.values(users).sort((a,b)=>a.name.localeCompare(b.name));
     if(!advisors.length){grid.innerHTML='<div style="text-align:center;color:#9ca3af;font-size:13px;padding:1rem;grid-column:1/-1;">No team members registered yet.</div>';return;}
-    const colors=['#0d1f3c','#1b4f8a','#c9922a','#059669','#7c3aed','#be185d','#0891b2','#dc2626','#92400e','#065f46'];
+    const colors=['#0d1f3c','#1b4f8a','#A8001C','#059669','#A8001C','#be185d','#A8001C','#dc2626','#92400e','#065f46'];
     grid.innerHTML=advisors.map((u,i)=>`
       <div class="dir-card">
         <div class="dir-av" style="background:${colors[i%colors.length]};">${u.name.charAt(0)}</div>
         <div class="dir-info">
           <div class="dir-name">${u.name}</div>
           <div class="dir-role">${u.isManager?'Sales Manager':u.isOps?'Operations':'Advisor'} · <span style="font-family:monospace;">${u.code}</span></div>
-          ${u.email?`<a class="dir-wa" href="mailto:${u.email}" style="background:#f0f9ff;border-color:#bae6fd;">✉️ Email</a>`:''}
+          ${u.email?`<a class="dir-wa" href="mailto:${u.email}" style="background:#fef9ec;border-color:#fca5a5;">✉️ Email</a>`:''}
         </div>
       </div>`).join('');
   };
@@ -6882,7 +6882,7 @@ function renderRecruits(){
   if(empty)empty.style.display='none';
   if(table)table.style.display='table';
 
-  const statusColors={contact:'#dbeafe',training:'#f0e6ff',interview:'#fef3c7',onboarding:'#ffedd5',onboarded:'#dcfce7',declined:'#fee2e2',left:'#f3f4f6'};
+  const statusColors={contact:'#fef9ec',training:'#f0e6ff',interview:'#fef3c7',onboarding:'#ffedd5',onboarded:'#dcfce7',declined:'#fee2e2',left:'#f3f4f6'};
   tbody.innerHTML=r.map(c=>`
     <tr style="background:${statusColors[c.status]||'#fff'}20;">
       <td><div style="font-weight:700;font-size:12px;color:#0d1f3c;">${c.fname} ${c.lname}</div><div style="font-size:10px;color:#9ca3af;">${c.idno||''}</div></td>
@@ -7135,7 +7135,7 @@ function roaRenderPlans(){
             <input placeholder="Cover e.g. R50 000" value="${lf.cover||''}" oninput="_roaPlans[${i}].lives[${li}].cover=this.value;roaGenerate();" style="flex:1;min-width:80px;padding:4px 8px;font-size:12px;border:1px solid #d1d5db;border-radius:6px;"/>
           </div>
         </div>`;}).join('')}
-      <button onclick="roaAddLife(${i},'plan')" style="margin-top:4px;background:#f0f9ff;border:1px dashed #bae6fd;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;color:#075985;cursor:pointer;">+ Add life assured</button>
+      <button onclick="roaAddLife(${i},'plan')" style="margin-top:4px;background:#fef9ec;border:1px dashed #fca5a5;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;color:#5c0007;cursor:pointer;">+ Add life assured</button>
     </div>`).join('');
 }
 
@@ -7626,7 +7626,7 @@ function qlinkRenderSkyPolicies(){
       <span style="font-size:11px;font-weight:700;color:#6b7280;min-width:60px;">Policy ${i+1}</span>
       <span style="font-size:13px;color:#6b7280;">R</span>
       <input type="number" value="${p.premium||''}" placeholder="0" oninput="_qlSkyPolicies[${i}].premium=parseFloat(this.value)||0;qlinkCalcSkyTotal();"
-        style="flex:1;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:13px;font-weight:700;color:#c9922a;background:#fff;"/>
+        style="flex:1;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:13px;font-weight:700;color:#A8001C;background:#fff;"/>
       <button onclick="_qlSkyPolicies.splice(${i},1);qlinkRenderSkyPolicies();" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:16px;line-height:1;padding:0;">✕</button>
     </div>`).join('');
   if(addBtn)addBtn.style.display=_qlSkyPolicies.length>=8?'none':'inline-block';
@@ -7655,7 +7655,7 @@ function qlinkRenderDeductions(){
     {v:'keep',l:'Keep',c:'#dcfce7',tc:'#166534'},
     {v:'replace',l:'Replace',c:'#fee2e2',tc:'#991b1b'},
     {v:'bank',l:'To bank',c:'#fef3c7',tc:'#92400e'},
-    {v:'paidup',l:'Paid up',c:'#f3e8ff',tc:'#6b21a8'},
+    {v:'paidup',l:'Paid up',c:'#fef2f2',tc:'#5c0007'},
   ];
   el.innerHTML=_qlDeductions.map((d,i)=>`
     <div style="background:#f8f7f4;border-radius:10px;padding:8px 10px;border:1px solid #e5e7eb;">
@@ -7665,7 +7665,7 @@ function qlinkRenderDeductions(){
           ${FSP_LIST.map(c=>`<option value="${c}"${d.company===c?' selected':''}>${c}</option>`).join('')}
         </select>
         <span style="font-size:12px;color:#6b7280;">R</span>
-        <input type="number" value="${d.amount||''}" placeholder="0" oninput="_qlDeductions[${i}].amount=parseFloat(this.value)||0;qlinkCalc();" style="width:80px;border:1px solid #e5e7eb;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;color:#c9922a;background:#fff;"/>
+        <input type="number" value="${d.amount||''}" placeholder="0" oninput="_qlDeductions[${i}].amount=parseFloat(this.value)||0;qlinkCalc();" style="width:80px;border:1px solid #e5e7eb;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;color:#A8001C;background:#fff;"/>
         <button onclick="_qlDeductions.splice(${i},1);qlinkRenderDeductions();qlinkCalc();" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:16px;line-height:1;">✕</button>
       </div>
       ${d.policy_number!==undefined?`<div style="margin-bottom:6px;"><input value="${d.policy_number||''}" placeholder="Policy / member number (optional)" oninput="_qlDeductions[${i}].policy_number=this.value;" style="width:100%;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:6px;padding:4px 8px;font-size:11px;color:#6b7280;background:#fff;"/></div>`:''}
@@ -7704,7 +7704,7 @@ function exportQlinkPDF(){
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/>
   <title>Qlink Affordability — ${advisorName}</title>
   <style>
-    body{font-family:Arial,sans-serif;color:#1a1a2e;margin:0;padding:30px;font-size:13px;}
+    body{font-family:Arial,sans-serif;color:#0f0f0f;margin:0;padding:30px;font-size:13px;}
     h1{color:#0d1f3c;font-size:20px;margin-bottom:4px;}
     .subtitle{color:#6b7280;font-size:12px;margin-bottom:24px;}
     table{width:100%;border-collapse:collapse;margin-bottom:20px;}
@@ -7728,7 +7728,7 @@ function exportQlinkPDF(){
     <div class="summary-row"><span>15% cap (max allowed)</span><span>${fmt(maxAllowed)}</span></div>
     <div class="summary-row" style="border-top:1px solid #e5e7eb;margin-top:6px;padding-top:6px;"><span>Kept deductions total</span><span>${fmt(keptTotal)}</span></div>
     <div class="summary-row"><span>Available space</span><span style="color:${available>=0?'#166534':'#991b1b'};">${fmt(available)}</span></div>
-    ${newPrem&&_qlSkyPolicies.length ? _qlSkyPolicies.map((p,i)=>`<div class="summary-row"><span>New Sky Policy ${i+1}</span><span style="color:#c9922a;">${fmt(p.premium||0)}</span></div>`).join('')+`<div class="summary-row" style="border-top:1px solid #e5e7eb;margin-top:4px;padding-top:4px;"><span><b>Total new Sky premium</b></span><span style="color:#c9922a;font-weight:700;">${fmt(newPrem)}</span></div>` : newPrem ? `<div class="summary-row"><span>New Sky premium</span><span style="color:#c9922a;">${fmt(newPrem)}</span></div>` : ''}
+    ${newPrem&&_qlSkyPolicies.length ? _qlSkyPolicies.map((p,i)=>`<div class="summary-row"><span>New Sky Policy ${i+1}</span><span style="color:#A8001C;">${fmt(p.premium||0)}</span></div>`).join('')+`<div class="summary-row" style="border-top:1px solid #e5e7eb;margin-top:4px;padding-top:4px;"><span><b>Total new Sky premium</b></span><span style="color:#A8001C;font-weight:700;">${fmt(newPrem)}</span></div>` : newPrem ? `<div class="summary-row"><span>New Sky premium</span><span style="color:#A8001C;">${fmt(newPrem)}</span></div>` : ''}
     ${newPrem ? `<div class="summary-row"><span>Remaining after new premium</span><span style="color:${fits?'#166534':'#991b1b'};">${fmt(available-newPrem)}</span></div>` : ''}
   </div>
 
@@ -7777,7 +7777,7 @@ function qlinkCalc(){
   kept.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#374151;">✅ ${d.company||'Unknown'} (keep)</span><span style="font-weight:700;">${fmt(d.amount)}</span></div>`;});
   replaced.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#991b1b;text-decoration:line-through;">❌ ${d.company||'Unknown'} (cancelling)</span><span style="font-weight:700;color:#991b1b;">${fmt(d.amount)}</span></div>`;});
   banked.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#92400e;">🏦 ${d.company||'Unknown'} (to bank)</span><span style="font-weight:700;color:#92400e;">${fmt(d.amount)}</span></div>`;});
-  paidup.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#6b21a8;">💤 ${d.company||'Unknown'} (paid up)</span><span style="font-weight:700;color:#6b21a8;">${fmt(d.amount)}</span></div>`;});
+  paidup.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#5c0007;">💤 ${d.company||'Unknown'} (paid up)</span><span style="font-weight:700;color:#5c0007;">${fmt(d.amount)}</span></div>`;});
   resultEl.innerHTML=`
     <div style="margin-bottom:10px;">${rows}</div>
     <div style="background:#f8f7f4;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;">
@@ -7786,7 +7786,7 @@ function qlinkCalc(){
       <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Kept deductions</span><span style="font-weight:700;color:#374151;">${fmt(keptTotal)}</span></div>
       ${spaceCreated>0?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Space created</span><span style="font-weight:700;color:#16a34a;">+${fmt(spaceCreated)}</span></div>`:''}
       <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Available space</span><span style="font-weight:700;color:#0d1f3c;">${fmt(available)}</span></div>
-      ${newPrem?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">New Sky premium</span><span style="font-weight:700;color:#c9922a;">${fmt(newPrem)}</span></div>`:''}
+      ${newPrem?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">New Sky premium</span><span style="font-weight:700;color:#A8001C;">${fmt(newPrem)}</span></div>`:''}
       ${newPrem?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Remaining after</span><span style="font-weight:700;color:${colour};">${fmt(afterNew)}</span></div>`:''}
     </div>
     <div style="margin-top:10px;background:${fits?'#dcfce7':'#fee2e2'};border-radius:10px;padding:12px 14px;text-align:center;">
@@ -7881,8 +7881,8 @@ function renderQlBreakdown(){
   let html = '';
   if(basic) html += `<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:#6b7280;">15% of basic salary</span><span style="font-weight:700;">R${cap.toFixed(2)}</span></div>`;
   if(kept.length) html += kept.map(d=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;"><span style="color:#6b7280;">− ${d.company||'Policy'} (kept)</span><span style="color:#dc2626;">−R${(parseFloat(d.amount)||0).toFixed(2)}</span></div>`).join('');
-  if(replaced.length) html += replaced.map(d=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;"><span style="color:#6b7280;">↻ ${d.company||'Policy'} (replacing)</span><span style="color:#c9922a;">frees R${(parseFloat(d.amount)||0).toFixed(2)}</span></div>`).join('');
-  if(banked.length) html += banked.map(d=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;"><span style="color:#6b7280;">🏦 ${d.company||'Policy'} (to bank)</span><span style="color:#c9922a;">frees R${(parseFloat(d.amount)||0).toFixed(2)}</span></div>`).join('');
+  if(replaced.length) html += replaced.map(d=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;"><span style="color:#6b7280;">↻ ${d.company||'Policy'} (replacing)</span><span style="color:#A8001C;">frees R${(parseFloat(d.amount)||0).toFixed(2)}</span></div>`).join('');
+  if(banked.length) html += banked.map(d=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;"><span style="color:#6b7280;">🏦 ${d.company||'Policy'} (to bank)</span><span style="color:#A8001C;">frees R${(parseFloat(d.amount)||0).toFixed(2)}</span></div>`).join('');
   html += `<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:6px;padding-top:6px;border-top:1px solid #e8e4db;"><span>Available space</span><span style="color:${statusColor};">R${available.toFixed(2)}${available<0?' (over limit)':''}</span></div>`;
   content.innerHTML = html;
 }
@@ -7943,14 +7943,14 @@ function renderDetectedDeductions(){
   const wrap = document.getElementById('payslipDeductions');
   if(!el||!wrap)return;
   wrap.style.display='block';
-  const statusColors={keep:'#f0fdf4',replace:'#fef2f2',bank:'#f0f9ff'};
-  const statusBorders={keep:'#86efac',replace:'#fca5a5',bank:'#bae6fd'};
+  const statusColors={keep:'#f0fdf4',replace:'#fef2f2',bank:'#fef9ec'};
+  const statusBorders={keep:'#86efac',replace:'#fca5a5',bank:'#fca5a5'};
   el.innerHTML = _detectedDeductions.map((d,i)=>`
     <div style="background:${statusColors[d.status||'keep']};border:1px solid ${statusBorders[d.status||'keep']};border-radius:8px;padding:6px 8px;display:grid;grid-template-columns:1fr 80px auto auto;gap:4px;align-items:center;">
       <input value="${d.company||''}" placeholder="Company name" oninput="_detectedDeductions[${i}].company=this.value;renderQlBreakdown();" style="border:none;font-size:12px;font-weight:600;color:#0d1f3c;background:transparent;outline:none;min-width:0;"/>
       <div style="display:flex;align-items:center;gap:2px;">
         <span style="font-size:11px;color:#6b7280;">R</span>
-        <input type="number" value="${d.amount||0}" oninput="_detectedDeductions[${i}].amount=parseFloat(this.value)||0;renderQlBreakdown();" style="width:60px;border:none;font-size:12px;font-weight:700;color:#c9922a;background:transparent;outline:none;text-align:right;"/>
+        <input type="number" value="${d.amount||0}" oninput="_detectedDeductions[${i}].amount=parseFloat(this.value)||0;renderQlBreakdown();" style="width:60px;border:none;font-size:12px;font-weight:700;color:#A8001C;background:transparent;outline:none;text-align:right;"/>
       </div>
       <select onchange="_detectedDeductions[${i}].status=this.value;renderDetectedDeductions();renderQlBreakdown();" style="font-size:10px;border:1px solid #e5e7eb;border-radius:6px;padding:2px 4px;background:#fff;">
         <option value="keep" ${(d.status||'keep')==='keep'?'selected':''}>✅ Keep</option>
@@ -8113,7 +8113,7 @@ const CQ_LABELS={
   as_when:'⚠️ Paid as-and-when instead of advance',
   reversal:'🔄 Commission reversal'
 };
-const CQ_STATUS_COLORS={paid:'#dcfce7',resolved:'#dbeafe',unresolved:'#fee2e2',pending:'#fef3c7'};
+const CQ_STATUS_COLORS={paid:'#dcfce7',resolved:'#fef9ec',unresolved:'#fee2e2',pending:'#fef3c7'};
 const CQ_STATUS_TEXT={paid:'✅ Paid',resolved:'🔵 Resolved',unresolved:'❌ Unresolved',pending:'🟡 Pending'};
 
 function submitCommQuery(){
@@ -8566,7 +8566,7 @@ function renderTodayFocus(targetId){
   if(!items.length){el.innerHTML='<div style="color:#9ca3af;font-size:13px;text-align:center;padding:1rem 0;">All clear — no urgent items right now.</div>';return;}
   el.innerHTML=items.map(item=>{
     const bg=item.p==='urgent'?'#fef2f2':item.p==='warn'?'#fffbeb':item.p==='done'?'#f0fdf4':'#f0f7ff';
-    const bd=item.p==='urgent'?'#fca5a5':item.p==='warn'?'#fde68a':item.p==='done'?'#86efac':'#bfdbfe';
+    const bd=item.p==='urgent'?'#fca5a5':item.p==='warn'?'#fde68a':item.p==='done'?'#86efac':'#fca5a5';
     const tc=item.p==='urgent'?'#dc2626':item.p==='warn'?'#d97706':item.p==='done'?'#16a34a':'#3b82f6';
     return`<div style="display:flex;gap:12px;padding:11px 14px;background:${bg};border:1px solid ${bd};border-radius:10px;margin-bottom:8px;align-items:flex-start;"><div style="font-size:17px;flex-shrink:0;margin-top:1px;">${item.i}</div><div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:700;color:#0d1f3c;line-height:1.3;margin-bottom:3px;">${item.a}</div><div style="font-size:11px;color:#6b7280;line-height:1.4;">${item.d}</div></div><div style="font-size:10px;font-weight:700;color:${tc};flex-shrink:0;text-align:right;min-width:40px;padding-top:2px;">${item.t}</div></div>`;
   }).join('');
@@ -8701,7 +8701,7 @@ function renderMinutes(){
         ${m.discussion?`<div class="minutes-section-title">Key discussion points</div><div class="minutes-text">${m.discussion}</div>`:''}
         ${m.decisions?`<div class="minutes-section-title">Decisions made</div><div class="minutes-text">${m.decisions}</div>`:''}
         ${actsTotal?`<div class="minutes-section-title">Action items</div><div>${(m.actions||[]).map((a,ai)=>`<div class="action-row"><div class="action-done-cb${a.done?' done':''}" onclick="toggleAction(${idx},${ai})"></div><div class="action-owner">${a.owner||'?'}</div><div class="action-task" style="${a.done?'text-decoration:line-through;color:#9ca3af;':''}">${a.task}</div><div class="action-due">${a.due?'Due: '+a.due:''}</div></div>`).join('')}</div>`:''}
-        ${m.nextMeeting?`<div class="minutes-section-title">Next meeting</div><div style="font-size:13px;color:#1a1a2e;">${m.nextMeeting}</div>`:''}
+        ${m.nextMeeting?`<div class="minutes-section-title">Next meeting</div><div style="font-size:13px;color:#0f0f0f;">${m.nextMeeting}</div>`:''}
       </div>
     </div>`;
   }).join('');
@@ -8784,10 +8784,10 @@ function renderFpPage(){
   const countableCats=FP_CATEGORIES.filter(c=>!c.managerOnly||isOps);
   const all=countableCats.flatMap(c=>c.items.filter(i=>!i.optional&&!i.selectAll));
   const done=all.filter(i=>checks[i.id]).length,pct=all.length?Math.round((done/all.length)*100):0;
-  const fpColour=pct>=90?'#16a34a':pct<=40?'#dc2626':'#c9922a';
+  const fpColour=pct>=90?'#16a34a':pct<=40?'#dc2626':'#A8001C';
   // Status label
   const statusTxt=pct===100?'':pct>=90?'Almost there — keep going!':pct<=40?'Action required — urgent':pct>=50?'In progress — keep going':'Getting started';
-  const statusBadge=pct===100?{label:'🏆 Fully Fit & Proper',color:'#16a34a',bg:'#dcfce7'}:pct>=50?{label:'⭐ Senior',color:'#c9922a',bg:'#fef3c7'}:{label:'🌱 Junior',color:'#6b7280',bg:'#f3f4f6'};
+  const statusBadge=pct===100?{label:'🏆 Fully Fit & Proper',color:'#16a34a',bg:'#dcfce7'}:pct>=50?{label:'⭐ Senior',color:'#A8001C',bg:'#fef3c7'}:{label:'🌱 Junior',color:'#6b7280',bg:'#f3f4f6'};
   // Update ring
   const circ=document.getElementById('fpRingCircle');
   const ringText=document.getElementById('fpRingText');
@@ -8807,12 +8807,12 @@ function renderFpPage(){
     const countable=cat.items.filter(i=>!i.optional&&!i.selectAll);
     const catDone=countable.filter(i=>checks[i.id]).length;
     const catPct=countable.length?Math.round((catDone/countable.length)*100):0;
-    const tileColor=catPct>=90?'#16a34a':catPct<=40?'#dc2626':'#c9922a';
+    const tileColor=catPct>=90?'#16a34a':catPct<=40?'#dc2626':'#A8001C';
     const tile=document.createElement('div');
     tile.className='fp-tile'+(catPct===100?' completed':'');
     tile.id='fpTile_'+cat.id;
     tile.onclick=()=>openFpDetail(cat.id);
-    const _tileLink=cat.link?`<div onclick="event.stopPropagation();window.open('${cat.link}','_blank')" style="margin-top:8px;display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#c9922a;background:#fdf6ed;border:1px solid #f5c87a;border-radius:8px;padding:3px 8px;cursor:pointer;">↗ ${cat.linkLabel||'Open'}</div>`:'';
+    const _tileLink=cat.link?`<div onclick="event.stopPropagation();window.open('${cat.link}','_blank')" style="margin-top:8px;display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#A8001C;background:#fdf6ed;border:1px solid #f5c87a;border-radius:8px;padding:3px 8px;cursor:pointer;">↗ ${cat.linkLabel||'Open'}</div>`:'';
     tile.innerHTML=`${catPct===100?'<span class="fp-tile-done-badge">✅</span>':''}<span class="fp-tile-icon">${cat.icon}</span><div class="fp-tile-name">${cat.title}</div><div class="fp-tile-sub" id="fpCatSub_${cat.id}">${catDone} of ${countable.length} done</div><div class="fp-tile-bar-wrap"><div class="fp-tile-bar" id="fpTileBar_${cat.id}" style="width:${catPct}%;background:${tileColor};"></div></div><div class="fp-tile-pct" id="fpCatPct_${cat.id}" style="color:${tileColor};">${catPct}%</div>${_tileLink}`;
     grid.appendChild(tile);
   });
@@ -8838,7 +8838,7 @@ function openFpDetail(catId){
     const isOpt=!!item.optional;
     return`<div class="fp-item"><div class="fp-checkbox ${checks[item.id]?'checked':''}" id="fpchk_${item.id}" onclick="toggleCheck('${item.id}')"></div><div><div class="fp-item-label">${item.label}${isOpt?' <span style="font-size:9px;background:#fef3c7;color:#92400e;padding:1px 6px;border-radius:10px;font-weight:600;margin-left:4px;">Optional</span>':''}</div><div class="fp-item-desc">${item.desc}</div></div></div>`;
   }).join('');
-  const _detLink=cat.link?`<a href="${cat.link}" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#fdf6ed,#fff9f0);border:1.5px solid #f5c87a;border-left:4px solid #c9922a;border-radius:12px;padding:11px 14px;margin-bottom:12px;text-decoration:none;"><div><div style="font-size:12px;font-weight:700;color:#92400e;">↗ ${cat.linkLabel||'Open resource'}</div><div style="font-size:10px;color:#a16207;margin-top:1px;">${cat.link}</div></div><span style="font-size:16px;color:#c9922a;">›</span></a>`:'';
+  const _detLink=cat.link?`<a href="${cat.link}" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#fdf6ed,#fff9f0);border:1.5px solid #f5c87a;border-left:4px solid #A8001C;border-radius:12px;padding:11px 14px;margin-bottom:12px;text-decoration:none;"><div><div style="font-size:12px;font-weight:700;color:#92400e;">↗ ${cat.linkLabel||'Open resource'}</div><div style="font-size:10px;color:#a16207;margin-top:1px;">${cat.link}</div></div><span style="font-size:16px;color:#A8001C;">›</span></a>`:'';
   document.getElementById('fpDetailBody').innerHTML=`<div class="fp-info-box">${cat.info}</div>${_detLink}<div class="fp-checklist">${itemsHtml}</div>`;
   document.getElementById('fpDetailOverlay').classList.add('open');
   document.getElementById('fpDetailPanel').classList.add('open');
@@ -8880,7 +8880,7 @@ function toggleCheck(itemId){
   const all=countableCats2.flatMap(c=>c.items.filter(i=>!i.optional&&!i.selectAll));
   const done=all.filter(i=>checks[i.id]).length;
   const pct=all.length?Math.round((done/all.length)*100):0;
-  const fpColour=pct>=90?'#16a34a':pct<=40?'#dc2626':'#c9922a';
+  const fpColour=pct>=90?'#16a34a':pct<=40?'#dc2626':'#A8001C';
 
   // Ring + bar + labels
   const circ=document.getElementById('fpRingCircle');
@@ -8909,7 +8909,7 @@ function toggleCheck(itemId){
     const countable=cat.items.filter(i=>!i.optional&&!i.selectAll);
     const catDone=countable.filter(i=>checks[i.id]).length;
     const catPct=countable.length?Math.round((catDone/countable.length)*100):0;
-    const tileColor=catPct>=90?'#16a34a':catPct<=40?'#dc2626':'#c9922a';
+    const tileColor=catPct>=90?'#16a34a':catPct<=40?'#dc2626':'#A8001C';
     const subEl=document.getElementById('fpCatSub_'+cat.id);
     const pctEl=document.getElementById('fpCatPct_'+cat.id);
     const barEl=document.getElementById('fpTileBar_'+cat.id);
@@ -9025,7 +9025,7 @@ function _renderManagerDashInner(){
       :`<div style="width:28px;height:28px;border-radius:50%;background:#0d1f3c;color:#f5d98b;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${(u.name||'?').charAt(0).toUpperCase()}</div>`;
     const displayName=_advisorNameMap[u.code]||u.name;
     return`<tr>
-      <td><div style="display:flex;align-items:center;gap:7px;">${avatarHtml}<div><div style="font-weight:600;font-size:12px;">${displayName}${u.isManager?'<span class="badge-mgr">Manager</span>':''}${u.isOps?'<span class="badge-ops" style="font-size:9px;background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:20px;padding:1px 6px;margin-left:4px;font-weight:600;">Ops</span>':''}</div><div style="font-size:9px;color:#9ca3af;margin-top:1px;font-family:monospace;">${u.code}</div></div></div></td>
+      <td><div style="display:flex;align-items:center;gap:7px;">${avatarHtml}<div><div style="font-weight:600;font-size:12px;">${displayName}${u.isManager?'<span class="badge-mgr">Manager</span>':''}${u.isOps?'<span class="badge-ops" style="font-size:9px;background:#fef9ec;color:#1e3a8a;border:1px solid #fca5a5;border-radius:20px;padding:1px 6px;margin-left:4px;font-weight:600;">Ops</span>':''}</div><div style="font-size:9px;color:#9ca3af;margin-top:1px;font-family:monospace;">${u.code}</div></div></div></td>
       <td style="font-size:12px;color:#6b7280;white-space:nowrap;">${dofaDisplay}</td>
       <td style="font-size:12px;color:${b&&b.isToday?'#92400e':'#6b7280'};white-space:nowrap;">${bdayDsp}</td>
       <td><span style="font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600;${replCls}">${replLbl}</span></td>
@@ -9222,7 +9222,7 @@ function chatPhotoSelected(inp){
   reader.onload=e=>{
     _chatPhoto=e.target.result.split(',')[1];
     let ind=document.getElementById('chatPhotoIndicator');
-    if(!ind){ind=document.createElement('div');ind.id='chatPhotoIndicator';ind.style.cssText='font-size:11px;color:#0d1f3c;padding:4px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;margin:0 8px 4px;display:flex;align-items:center;gap:6px;';const ir=document.querySelector('.ai-popup-input');if(ir)ir.parentElement.insertBefore(ind,ir);}
+    if(!ind){ind=document.createElement('div');ind.id='chatPhotoIndicator';ind.style.cssText='font-size:11px;color:#0d1f3c;padding:4px 10px;background:#fffbeb;border:1px solid #fca5a5;border-radius:6px;margin:0 8px 4px;display:flex;align-items:center;gap:6px;';const ir=document.querySelector('.ai-popup-input');if(ir)ir.parentElement.insertBefore(ind,ir);}
     ind.innerHTML=`📷 <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${file.name}</span><button onclick="clearChatPhoto()" style="background:none;border:none;color:#6b7280;cursor:pointer;font-size:14px;padding:0;flex-shrink:0;line-height:1;">✕</button>`;
   };
   reader.readAsDataURL(file);
@@ -9235,7 +9235,7 @@ function renderMarkdown(text){
     .replace(/\*(.+?)\*/g,'<em>$1</em>')
     .replace(/^#{1,3} (.+)$/gm,'<strong>$1</strong>')
     .replace(/^- (.+)$/gm,'&bull; $1')
-    .replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#c9922a;font-weight:600;word-break:break-all;">$1</a>')
+    .replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#A8001C;font-weight:600;word-break:break-all;">$1</a>')
     .replace(/\n/g,'<br>');
 }
 function addMsg(role,text,typing){
@@ -9657,12 +9657,12 @@ function renderPRDocList(){
   el.innerHTML=_prDocFiles.map((f,i)=>{
     let badge='';
     if(f.status==='pending')badge='<span style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;">Pending</span>';
-    else if(f.status==='processing')badge='<span style="background:#dbeafe;color:#1d4ed8;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;">Analysing…</span>';
+    else if(f.status==='processing')badge='<span style="background:#fef9ec;color:#A8001C;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;">Analysing…</span>';
     else if(f.status==='done')badge='<span style="background:#dcfce7;color:#166534;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;">✓ Done</span>';
     else if(f.status==='error')badge='<span style="background:#fee2e2;color:#991b1b;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;">⚠ Error</span>';
     const reReadBtn=(f.status==='error'||f.status==='done')?`<button onclick="reReadPRDoc(${i})" style="background:#f4f2ed;border:1px solid #e5e7eb;color:#0d1f3c;cursor:pointer;font-size:11px;font-weight:700;padding:3px 10px;border-radius:7px;white-space:nowrap;">↻ Re-read</button>`:'';
     const reUploadBtn=f.status==='error'?`<button onclick="reUploadPRDoc(${i})" style="background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;cursor:pointer;font-size:11px;font-weight:700;padding:3px 10px;border-radius:7px;white-space:nowrap;">↑ Re-upload</button>`:'';
-    const addPageBtn=f.status!=='error'?`<button onclick="addPageToPRDoc(${i})" style="background:#f0f9ff;border:1px solid #bae6fd;color:#075985;cursor:pointer;font-size:11px;font-weight:700;padding:3px 10px;border-radius:7px;white-space:nowrap;">+ Add page</button>`:'';
+    const addPageBtn=f.status!=='error'?`<button onclick="addPageToPRDoc(${i})" style="background:#fef9ec;border:1px solid #fca5a5;color:#5c0007;cursor:pointer;font-size:11px;font-weight:700;padding:3px 10px;border-radius:7px;white-space:nowrap;">+ Add page</button>`:'';
     const pageList=f.files.length>1?`<div style="font-size:10px;color:#6b7280;margin-top:3px;">${f.files.map(p=>'📄 '+p.name).join(' · ')}</div>`:'';
     const preview=f.data?`<div style="font-size:11px;color:#6b7280;margin-top:4px;">${f.data.insurer||'Unknown'} — ${f.data.plan_name||'Unknown plan'} — ${_prFmtR(f.data.premium||0)}/month</div>`:'';
     const errMsg=f.error?`<div style="font-size:11px;color:#dc2626;margin-top:4px;">${f.error}</div>`:'';
@@ -9959,7 +9959,7 @@ function _prBuildLivesMap(policies){
 
 function _prTypeBadge(type,forPdf){
   if(!type)return'—';
-  const colors={'Funeral':'#7c3aed','Life':'#1d4ed8','Disability':'#047857','Dread Disease':'#b45309','Accidental Death':'#dc2626','Retirement':'#0f766e','Investment':'#0369a1','Savings':'#0369a1','Endowment':'#0369a1'};
+  const colors={'Funeral':'#A8001C','Life':'#A8001C','Disability':'#047857','Dread Disease':'#b45309','Accidental Death':'#dc2626','Retirement':'#0f766e','Investment':'#0369a1','Savings':'#0369a1','Endowment':'#0369a1'};
   let bg='#6b7280';
   for(const[k,c]of Object.entries(colors)){if(type.includes(k)){bg=c;break;}}
   if(forPdf)return`<span style="background:${bg};color:#fff;font-size:8px;font-weight:700;padding:2px 6px;border-radius:8px;white-space:nowrap;">${type}</span>`;
@@ -10012,9 +10012,9 @@ function renderPRSummary(){
   const allLives=_prBuildLivesMap(policies);
   const noteGroups=_prPolicyNotesGroups(policies);
 
-  const th='padding:6px 8px;background:#0d1f3c;color:#fff;text-align:left;white-space:nowrap;border:1px solid #1b3460;font-size:11px;';
-  const thC='padding:6px 8px;background:#0d1f3c;color:#fff;text-align:center;white-space:nowrap;border:1px solid #1b3460;font-size:11px;';
-  const thBenef='padding:4px 8px;background:#1b3460;color:#f5d98b;text-align:center;border:1px solid #0d1f3c;font-size:10px;font-weight:700;letter-spacing:.5px;';
+  const th='padding:6px 8px;background:#0d1f3c;color:#fff;text-align:left;white-space:nowrap;border:1px solid #0f0f0f;font-size:11px;';
+  const thC='padding:6px 8px;background:#0d1f3c;color:#fff;text-align:center;white-space:nowrap;border:1px solid #0f0f0f;font-size:11px;';
+  const thBenef='padding:4px 8px;background:#0f0f0f;color:#f5d98b;text-align:center;border:1px solid #0d1f3c;font-size:10px;font-weight:700;letter-spacing:.5px;';
 
   // Policy rows
   const BENEF=[{key:'cashback',lbl:'Cash Back'},{key:'no_more_premiums',lbl:'Prem. Waiver'},{key:'accident_double',lbl:'Dbl Accident'},{key:'burial',lbl:'Burial'},{key:'paid_up',lbl:'Paid Up'},{key:'payment_holiday',lbl:'Prem. Holiday'}];
@@ -10061,7 +10061,7 @@ function renderPRSummary(){
           <tr>${BENEF.map(bc=>`<th style="${thC}min-width:65px;">${bc.lbl}</th>`).join('')}<th style="${thC}min-width:55px;">Score</th></tr>
         </thead>
         <tbody>${policyRows}</tbody>
-        <tfoot><tr><td colspan="4" style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;font-weight:700;color:#0d1f3c;background:#f4f2ed;">TOTAL MONTHLY PREMIUM</td><td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;font-weight:800;color:#c9922a;font-size:14px;background:#f4f2ed;">${_prFmtR(totalPremium)}</td><td colspan="7" style="border:1px solid #e5e7eb;background:#f4f2ed;"></td></tr></tfoot>
+        <tfoot><tr><td colspan="4" style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;font-weight:700;color:#0d1f3c;background:#f4f2ed;">TOTAL MONTHLY PREMIUM</td><td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;font-weight:800;color:#A8001C;font-size:14px;background:#f4f2ed;">${_prFmtR(totalPremium)}</td><td colspan="7" style="border:1px solid #e5e7eb;background:#f4f2ed;"></td></tr></tfoot>
       </table>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;font-size:10px;font-weight:600;">
@@ -10161,7 +10161,7 @@ function generatePRPdf(){
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Policy Review &#8212; ${clientName}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:Arial,sans-serif;font-size:9px;color:#1a1a2e;padding:12px 16px;}
+body{font-family:Arial,sans-serif;font-size:9px;color:#0f0f0f;padding:12px 16px;}
 .cover{background:#0d1f3c;border-radius:6px;padding:10px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
 .cover-title{font-size:16px;font-weight:900;color:#f5d98b;letter-spacing:-0.3px;}
 .cover-sub{font-size:8px;color:rgba(255,255,255,0.65);margin-top:2px;}
@@ -10170,18 +10170,18 @@ body{font-family:Arial,sans-serif;font-size:9px;color:#1a1a2e;padding:12px 16px;
 .cv{font-size:9px;font-weight:700;color:#0d1f3c;}
 .sec{font-size:8px;font-weight:800;color:#0d1f3c;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 4px;border-bottom:1px solid #e5e7eb;padding-bottom:2px;}
 table{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:8px;}
-th{background:#0d1f3c;color:#fff;padding:4px 5px;font-weight:700;text-align:left;white-space:nowrap;border:1px solid #1b3460;}
-.th-b{background:#1b3460;color:#f5d98b;text-align:center;font-size:7px;font-weight:700;border:1px solid #0d1f3c;}
+th{background:#0d1f3c;color:#fff;padding:4px 5px;font-weight:700;text-align:left;white-space:nowrap;border:1px solid #0f0f0f;}
+.th-b{background:#0f0f0f;color:#f5d98b;text-align:center;font-size:7px;font-weight:700;border:1px solid #0d1f3c;}
 td{padding:3px 5px;vertical-align:middle;}
 .ctr{text-align:center;}
 .num{text-align:right;}
-.gold{color:#c9922a;font-size:11px;font-weight:800;}
+.gold{color:#A8001C;font-size:11px;font-weight:800;}
 .no-cover-badge{background:#f59e0b;color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:5px;margin-left:4px;}
 .flag-card{background:#fef2f2;border:1px solid #fca5a5;border-left:3px solid #dc2626;border-radius:4px;padding:6px 9px;margin-bottom:7px;}
 .flag-title{font-weight:800;color:#991b1b;font-size:9px;margin-bottom:3px;}
 .flag-item{font-size:9px;color:#7f1d1d;padding:2px 0 2px 6px;line-height:1.5;}
-.notes-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:7px 9px;margin-bottom:7px;}
-.notes-title{font-weight:700;color:#075985;font-size:9px;margin-bottom:3px;}
+.notes-box{background:#fef9ec;border:1px solid #fca5a5;border-radius:4px;padding:7px 9px;margin-bottom:7px;}
+.notes-title{font-weight:700;color:#5c0007;font-size:9px;margin-bottom:3px;}
 .notes-body{font-size:9px;color:#0d1f3c;line-height:1.6;}
 .footer{margin-top:8px;border-top:1px solid #e5e7eb;padding-top:5px;font-size:7px;color:#9ca3af;display:flex;justify-content:space-between;}
 .page-break{page-break-before:always;padding-top:12px;}
@@ -10265,7 +10265,7 @@ function clearPolicyReview(){
   _prLoaFile=null;_prDocFiles=[];_prExtracted=[];
   const loaInput=document.getElementById('prLoaInput');if(loaInput)loaInput.value='';
   const loaStatus=document.getElementById('prLoaStatus');if(loaStatus)loaStatus.innerHTML='';
-  const loaZone=document.getElementById('prLoaZone');if(loaZone){loaZone.style.borderColor='#bae6fd';loaZone.style.background='#fff';}
+  const loaZone=document.getElementById('prLoaZone');if(loaZone){loaZone.style.borderColor='#fca5a5';loaZone.style.background='#fff';}
   const note=document.getElementById('prLoaRequiredNote');if(note)note.style.display='flex';
   const docInput=document.getElementById('prDocInput');if(docInput)docInput.value='';
   renderPRDocList();
@@ -10382,11 +10382,11 @@ function _openSavedPRReview(id){
       <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px;">
         <thead><tr style="background:#0d1f3c;color:#fff;"><th style="padding:6px 8px;text-align:left;font-weight:700;">Insurer</th><th style="padding:6px 8px;text-align:left;font-weight:700;">Policy #</th><th style="padding:6px 8px;text-align:left;font-weight:700;">Plan</th><th style="padding:6px 8px;text-align:right;font-weight:700;">Premium</th></tr></thead>
         <tbody>${policyRows}</tbody>
-        <tfoot><tr style="background:#f4f2ed;"><td colspan="3" style="padding:6px 8px;font-weight:700;text-align:right;border:1px solid #e5e7eb;">Total</td><td style="padding:6px 8px;font-weight:800;color:#c9922a;text-align:right;border:1px solid #e5e7eb;">${total}/month</td></tr></tfoot>
+        <tfoot><tr style="background:#f4f2ed;"><td colspan="3" style="padding:6px 8px;font-weight:700;text-align:right;border:1px solid #e5e7eb;">Total</td><td style="padding:6px 8px;font-weight:800;color:#A8001C;text-align:right;border:1px solid #e5e7eb;">${total}/month</td></tr></tfoot>
       </table>`:'<div style="color:#9ca3af;font-size:13px;margin-bottom:12px;">No policy data stored.</div>'}
-      ${r.advisorNotes?`<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:10px 12px;margin-bottom:12px;"><div style="font-size:10px;font-weight:800;color:#075985;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Advisor Notes</div><div style="font-size:12px;color:#0d1f3c;line-height:1.6;">${r.advisorNotes.replace(/\n/g,'<br>')}</div></div>`:''}
+      ${r.advisorNotes?`<div style="background:#fef9ec;border:1px solid #fca5a5;border-radius:8px;padding:10px 12px;margin-bottom:12px;"><div style="font-size:10px;font-weight:800;color:#5c0007;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Advisor Notes</div><div style="font-size:12px;color:#0d1f3c;line-height:1.6;">${r.advisorNotes.replace(/\n/g,'<br>')}</div></div>`:''}
       <div style="display:flex;gap:10px;">
-        <button onclick="_generatePdfFromSaved('${id}')" style="flex:1;padding:10px;background:#c9922a;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">Generate PDF</button>
+        <button onclick="_generatePdfFromSaved('${id}')" style="flex:1;padding:10px;background:#A8001C;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">Generate PDF</button>
         <button onclick="document.getElementById('_prOpenModalOverlay').style.display='none'" style="flex:1;padding:10px;background:#f4f2ed;color:#374151;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">Close</button>
       </div>
     </div>
@@ -10489,7 +10489,7 @@ function renderReferrals(){
     const convRate=total>0?Math.round((conv/total)*100):0;
     statsEl.innerHTML=[
       {label:'Total referrals',val:total,col:'#0d1f3c'},
-      {label:'Submitted to IMP',val:subm,col:'#7c3aed'},
+      {label:'Submitted to IMP',val:subm,col:'#A8001C'},
       {label:'Converted',val:conv,col:'#16a34a'},
       {label:'Conv. rate',val:convRate+'%',col:convRate>=30?'#16a34a':convRate>=15?'#d97706':'#dc2626'},
     ].map(s=>`<div style="background:#fff;border:1px solid #e8e4db;border-radius:12px;padding:10px;text-align:center;"><div style="font-size:20px;font-weight:800;color:${s.col};">${s.val}</div><div style="font-size:10px;color:#9ca3af;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">${s.label}</div></div>`).join('');
@@ -10505,7 +10505,7 @@ function renderReferrals(){
     const srcRate=count>0?Math.round((cConv/count)*100):0;
     const colBadge=count>=2?'#dcfce7':'#fef9ec';const colTxt=count>=2?'#166534':'#92400e';
     const srcTag=cConv>0?`<span style="font-size:10px;font-weight:700;color:#16a34a;margin-left:6px;">${cConv} converted (${srcRate}%)</span>`:
-                 cSubm>0?`<span style="font-size:10px;font-weight:700;color:#7c3aed;margin-left:6px;">${cSubm} in IMP</span>`:'';
+                 cSubm>0?`<span style="font-size:10px;font-weight:700;color:#A8001C;margin-left:6px;">${cSubm} in IMP</span>`:'';
     return`<div class="full-card" style="margin-bottom:12px;padding:0;overflow:hidden;">
       <div style="padding:10px 16px;background:#f8f7f4;display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;"><span style="font-size:13px;font-weight:700;color:#0d1f3c;">From: ${client}</span>${srcTag}</div>
@@ -10513,7 +10513,7 @@ function renderReferrals(){
       </div>
       ${list.map(r=>`<div style="padding:10px 16px;border-top:1px solid #f4f2ed;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <div><div style="font-size:13px;font-weight:700;color:#0d1f3c;">${r.name}${_refAge(r)}</div><div style="font-size:11px;color:#6b7280;">${r.facility} · ${r.relation}${r.phone?` · <a href="tel:${r.phone}" style="color:#c9922a;text-decoration:none;">${r.phone}</a>`:''}</div></div>
+          <div><div style="font-size:13px;font-weight:700;color:#0d1f3c;">${r.name}${_refAge(r)}</div><div style="font-size:11px;color:#6b7280;">${r.facility} · ${r.relation}${r.phone?` · <a href="tel:${r.phone}" style="color:#A8001C;text-decoration:none;">${r.phone}</a>`:''}</div></div>
           <div style="display:flex;align-items:center;gap:6px;">
             <select onchange="refSetStatus('${r.id}',this.value)" style="font-size:11px;padding:4px 6px;border:1px solid #e5e7eb;border-radius:6px;background:#f9f9f9;">
               ${Object.entries(REF_STATUS_LABELS).map(([v,l])=>`<option value="${v}"${r.status===v?' selected':''}>${l}</option>`).join('')}
@@ -10603,7 +10603,7 @@ function renderConvFunnel(){
   const funnelHtml=STAGES.map((s,i)=>{
     const pct=Math.round((s.val/maxVal)*100);
     const conv=i>0&&STAGES[i-1].val>0?Math.round((s.val/STAGES[i-1].val)*100):null;
-    const barColor=i===0?'#0d1f3c':i===1?'#7c3aed':i===2?'#c9922a':'#16a34a';
+    const barColor=i===0?'#0d1f3c':i===1?'#A8001C':i===2?'#A8001C':'#16a34a';
     const isAutoFilled=s.field==='submissions'&&statsSubmissions!==null;
     return`<div style="margin-bottom:12px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
@@ -10630,9 +10630,9 @@ function renderConvFunnel(){
   // Overall close rate
   const closeRate=visits>0?Math.round((approvals/visits)*100):0;
   const closeLabel=closeRate>=30?'Excellent':closeRate>=20?'Good':closeRate>=10?'Average':'Below target';
-  const closeColor=closeRate>=30?'#16a34a':closeRate>=20?'#c9922a':'#dc2626';
+  const closeColor=closeRate>=30?'#16a34a':closeRate>=20?'#A8001C':'#dc2626';
   el.innerHTML=`<div style="margin-bottom:16px;">${funnelHtml}</div>
-    <div style="background:linear-gradient(135deg,#0d1f3c,#1b3460);border-radius:14px;padding:14px 16px;text-align:center;">
+    <div style="background:linear-gradient(135deg,#0d1f3c,#0f0f0f);border-radius:14px;padding:14px 16px;text-align:center;">
       <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Overall close rate (visits → approvals)</div>
       <div style="font-size:32px;font-weight:900;color:${closeColor};">${closeRate}%</div>
       <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;">${closeLabel}</div>
@@ -10741,7 +10741,7 @@ function acRenderDraftBanner(){
       </div>
     </div>
     <div style="display:flex;gap:8px;margin-top:10px;">
-      <button onclick="acContinueDraft()" style="flex:1;background:#c9922a;color:#fff;border:none;border-radius:9px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;">▶ Continue</button>
+      <button onclick="acContinueDraft()" style="flex:1;background:#A8001C;color:#fff;border:none;border-radius:9px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;">▶ Continue</button>
       <button onclick="acDiscardDraft()" style="background:#f3f4f6;color:#374151;border:1px solid #e5e7eb;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;">🗑 Discard</button>
     </div>
   </div>`;
@@ -10849,7 +10849,7 @@ function acRenderCaseList(){
   const schedOut=allCases.reduce((n,c)=>n+(c.policies||[]).filter(p=>(p.status||'replace')==='replace'&&!p.schedUploaded).length,0);
   document.getElementById('acStats').innerHTML=[
     {l:'Total',v:total,c:'#0d1f3c'},{l:'\u2705 Passed',v:passed,c:'#16a34a'},
-    {l:'\u26a0\ufe0f Attention',v:flagged,c:'#d97706'},{l:'DebiCheck',v:dc,c:'#7c3aed'},
+    {l:'\u26a0\ufe0f Attention',v:flagged,c:'#d97706'},{l:'DebiCheck',v:dc,c:'#A8001C'},
     {l:'\ud83d\udce6 CXL out',v:cxlOut,c:cxlOut>0?'#dc2626':'#16a34a'},{l:'\ud83d\udcc1 Sched out',v:schedOut,c:schedOut>0?'#dc2626':'#16a34a'}
   ].map(s=>`<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:18px;font-weight:800;color:${s.c};">${s.v}</div><div style="font-size:10px;color:#6b7280;font-weight:600;">${s.l}</div></div>`).join('');
   const _chips=[{v:'',l:'All'},{v:'passed',l:'\u2705 Passed'},{v:'attention',l:'\u274c Attention'},{v:'pending_docs',l:'\ud83d\udcc1 Docs pending'}];
@@ -10891,7 +10891,7 @@ function acCaseCard(c){
   const alerts=acGetAlertList(c);
   const pol=(c.policies||[]).length;
   const qStr=c.qlink?.result==='passed'?'\u2705':c.qlink?.result==='failed'?'\u274c':'\u2014';
-  const collChip={gov_qlink:`<span style="font-size:9px;font-weight:700;padding:1px 7px;border-radius:8px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">\ud83c\udfdb\ufe0f Gov - Qlink</span>`,debicheck:`<span style="font-size:9px;font-weight:700;padding:1px 7px;border-radius:8px;background:#f3e8ff;color:#6b21a8;border:1px solid #c4b5fd;">\ud83d\udcb3 DebiCheck</span>`,muni:`<span style="font-size:9px;font-weight:700;padding:1px 7px;border-radius:8px;background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7;">\ud83c\udfd9\ufe0f Muni SO</span>`}[c.collectionType]||'';
+  const collChip={gov_qlink:`<span style="font-size:9px;font-weight:700;padding:1px 7px;border-radius:8px;background:#fffbeb;color:#A8001C;border:1px solid #fca5a5;">\ud83c\udfdb\ufe0f Gov - Qlink</span>`,debicheck:`<span style="font-size:9px;font-weight:700;padding:1px 7px;border-radius:8px;background:#fef2f2;color:#5c0007;border:1px solid #fca5a5;">\ud83d\udcb3 DebiCheck</span>`,muni:`<span style="font-size:9px;font-weight:700;padding:1px 7px;border-radius:8px;background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7;">\ud83c\udfd9\ufe0f Muni SO</span>`}[c.collectionType]||'';
   return `<div class="ac-case-card ${c.overallPass?'pass':c.status==='attention_needed'?'attention':'fail'}" onclick="acOpenDetail('${c.id}')">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
       <div style="min-width:0;">
@@ -11036,7 +11036,7 @@ function acRenderPolicies(){
   const isMuni=_acCollType==='muni';
   const _stOpts=[
     {v:'replace',l:'\ud83d\udd04 Replaced',bg:'#fee2e2',tc:'#991b1b',bc:'#fca5a5'},
-    {v:'paidup', l:'\ud83d\udcb0 Paid Up', bg:'#f3e8ff',tc:'#6b21a8',bc:'#c4b5fd'},
+    {v:'paidup', l:'\ud83d\udcb0 Paid Up', bg:'#fef2f2',tc:'#5c0007',bc:'#fca5a5'},
     {v:'bank',   l:'\ud83c\udfe6 To Bank', bg:'#fef3c7',tc:'#92400e',bc:'#fde68a'},
     {v:'keep',   l:'\u2705 Kept',          bg:'#dcfce7',tc:'#166534',bc:'#86efac'},
   ];
@@ -11068,7 +11068,7 @@ function acRenderPolicies(){
         <input value="${p.company||''}" placeholder="Company" oninput="_acPolicies[${i}].company=this.value" style="flex:2;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:11px;"/>
         <input value="${p.number||''}" placeholder="IP number" oninput="_acPolicies[${i}].number=this.value" style="flex:2;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:11px;font-family:monospace;"/>
         <span style="color:#6b7280;font-size:12px;">R</span>
-        <input type="number" value="${p.premium||''}" placeholder="0" oninput="_acPolicies[${i}].premium=parseFloat(this.value)||0;acUpdatePolTotal();" style="width:72px;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:12px;font-weight:700;color:#c9922a;"/>
+        <input type="number" value="${p.premium||''}" placeholder="0" oninput="_acPolicies[${i}].premium=parseFloat(this.value)||0;acUpdatePolTotal();" style="width:72px;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:12px;font-weight:700;color:#A8001C;"/>
         <button onclick="_acPolicies.splice(${i},1);acRenderPolicies();" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:16px;">\u2715</button>
       </div>
       <div style="padding:2px 2px;">${stRow}</div>
@@ -11164,7 +11164,7 @@ function acOpenDetail(id){
   const collLabel={'gov_qlink':'\ud83c\udfdb\ufe0f Gov - Qlink','debicheck':'\ud83d\udcb3 DebiCheck','muni':'\ud83c\udfd9\ufe0f Muni Stop Order'}[c.collectionType]||'';
   const _chip=(done,lbl,okC,okB,okT,badC,badB,badT)=>
     `<span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;border:1px solid ${done?okB:badB};background:${done?okC:badC};color:${done?okT:badT};">${done?'\u2705':'\u26a0\ufe0f'} ${lbl}</span>`;
-  const _stDet={replace:{l:'\ud83d\udd04 Replaced',bg:'#fee2e2',tc:'#991b1b',bc:'#fca5a5'},paidup:{l:'\ud83d\udcb0 Paid Up',bg:'#f3e8ff',tc:'#6b21a8',bc:'#c4b5fd'},bank:{l:'\ud83c\udfe6 To Bank',bg:'#fef3c7',tc:'#92400e',bc:'#fde68a'},keep:{l:'\u2705 Kept',bg:'#dcfce7',tc:'#166534',bc:'#86efac'}};
+  const _stDet={replace:{l:'\ud83d\udd04 Replaced',bg:'#fee2e2',tc:'#991b1b',bc:'#fca5a5'},paidup:{l:'\ud83d\udcb0 Paid Up',bg:'#fef2f2',tc:'#5c0007',bc:'#fca5a5'},bank:{l:'\ud83c\udfe6 To Bank',bg:'#fef3c7',tc:'#92400e',bc:'#fde68a'},keep:{l:'\u2705 Kept',bg:'#dcfce7',tc:'#166534',bc:'#86efac'}};
   const pol=(c.policies||[]).map(p=>{
     const st=p.status||'replace';
     const sd=_stDet[st]||_stDet.replace;
@@ -11174,7 +11174,7 @@ function acOpenDetail(id){
       outstanding=!sOk||!cOk||(isMuni&&!soOk);
       chipsHtml=_chip(sOk,'Schedule','#dcfce7','#86efac','#166534','#fee2e2','#fca5a5','#991b1b')
         +' '+_chip(cOk,'CXL Pack','#dcfce7','#86efac','#166534','#fee2e2','#fca5a5','#991b1b')
-        +(isMuni?' '+_chip(soOk,'SO Mandate','#f3e8ff','#c4b5fd','#6b21a8','#fee2e2','#fca5a5','#991b1b'):'');
+        +(isMuni?' '+_chip(soOk,'SO Mandate','#fef2f2','#fca5a5','#5c0007','#fee2e2','#fca5a5','#991b1b'):'');
     } else if(st==='paidup'||st==='bank'){
       outstanding=!p.formReceived;
       const fl=st==='paidup'?'Paid Up / Surrender Form':'Bank / Debit Mandate Form';
@@ -11200,7 +11200,7 @@ function acOpenDetail(id){
       <div style="font-size:14px;font-weight:700;color:#0d1f3c;margin-bottom:4px;">${c.clientName||'\u2014'} \u2014 ${c.advisor||'\u2014'}</div>
       <div style="display:flex;flex-wrap:wrap;gap:5px;">
         <span class="ac-status ${c.status||'pending_approval'}">${AC_STATUSES[c.status]||'Pending'}</span>
-        ${collLabel?`<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">${collLabel}</span>`:''}
+        ${collLabel?`<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#fffbeb;color:#A8001C;border:1px solid #fca5a5;">${collLabel}</span>`:''}
         ${alerts.map(a=>`<span class="ac-alert-chip${a.includes('pending')?' pending':''}">${a}</span>`).join('')}
       </div>
     </div>
@@ -11329,14 +11329,14 @@ function acQlinkRenderDeductions(){
     {v:'keep',l:'Keep',c:'#dcfce7',tc:'#166534'},
     {v:'replace',l:'Replace',c:'#fee2e2',tc:'#991b1b'},
     {v:'bank',l:'To bank',c:'#fef3c7',tc:'#92400e'},
-    {v:'paidup',l:'Paid up',c:'#f3e8ff',tc:'#6b21a8'},
+    {v:'paidup',l:'Paid up',c:'#fef2f2',tc:'#5c0007'},
   ];
   el.innerHTML=_acQlDeductions.map((d,i)=>`
     <div style="background:#f8f7f4;border-radius:10px;padding:8px 10px;border:1px solid #e5e7eb;">
       <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
         <input value="${d.company}" placeholder="FSP / Company" oninput="_acQlDeductions[${i}].company=this.value;acQlinkCalc_();" style="flex:1;border:1px solid #e5e7eb;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:600;color:#0d1f3c;background:#fff;"/>
         <span style="font-size:12px;color:#6b7280;">R</span>
-        <input type="number" value="${d.amount||''}" placeholder="0" oninput="_acQlDeductions[${i}].amount=parseFloat(this.value)||0;acQlinkCalc_();" style="width:80px;border:1px solid #e5e7eb;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;color:#c9922a;background:#fff;"/>
+        <input type="number" value="${d.amount||''}" placeholder="0" oninput="_acQlDeductions[${i}].amount=parseFloat(this.value)||0;acQlinkCalc_();" style="width:80px;border:1px solid #e5e7eb;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;color:#A8001C;background:#fff;"/>
         <button onclick="_acQlDeductions.splice(${i},1);acQlinkRenderDeductions();acQlinkCalc_();" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:16px;line-height:1;">✕</button>
       </div>
       ${d.policy_number!==undefined?`<div style="margin-bottom:6px;"><input value="${d.policy_number||''}" placeholder="Policy / member number (optional)" oninput="_acQlDeductions[${i}].policy_number=this.value;" style="width:100%;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:6px;padding:4px 8px;font-size:11px;color:#6b7280;background:#fff;"/></div>`:''}
@@ -11369,7 +11369,7 @@ function acQlinkRenderSkyPolicies(){
       <span style="font-size:11px;font-weight:700;color:#6b7280;min-width:60px;">Policy ${i+1}</span>
       <span style="font-size:13px;color:#6b7280;">R</span>
       <input type="number" value="${p.premium||''}" placeholder="0" oninput="_acQlSkyPolicies[${i}].premium=parseFloat(this.value)||0;acQlinkCalcSkyTotal_();"
-        style="flex:1;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:13px;font-weight:700;color:#c9922a;background:#fff;"/>
+        style="flex:1;border:1px solid #e5e7eb;border-radius:6px;padding:6px 8px;font-size:13px;font-weight:700;color:#A8001C;background:#fff;"/>
       <button onclick="_acQlSkyPolicies.splice(${i},1);acQlinkRenderSkyPolicies();" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:16px;line-height:1;padding:0;">✕</button>
     </div>`).join('');
   if(addBtn)addBtn.style.display=_acQlSkyPolicies.length>=8?'none':'inline-block';
@@ -11417,7 +11417,7 @@ function acQlinkCalc_(){
   kept.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#374151;">✅ ${d.company||'Unknown'} (keep)</span><span style="font-weight:700;">${fmt(d.amount)}</span></div>`;});
   replaced.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#991b1b;text-decoration:line-through;">❌ ${d.company||'Unknown'} (cancelling)</span><span style="font-weight:700;color:#991b1b;">${fmt(d.amount)}</span></div>`;});
   banked.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#92400e;">🏦 ${d.company||'Unknown'} (to bank)</span><span style="font-weight:700;color:#92400e;">${fmt(d.amount)}</span></div>`;});
-  paidup.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#6b21a8;">💤 ${d.company||'Unknown'} (paid up)</span><span style="font-weight:700;color:#6b21a8;">${fmt(d.amount)}</span></div>`;});
+  paidup.forEach(d=>{rows+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0f0f0;"><span style="color:#5c0007;">💤 ${d.company||'Unknown'} (paid up)</span><span style="font-weight:700;color:#5c0007;">${fmt(d.amount)}</span></div>`;});
   resultEl.innerHTML=`
     <div style="margin-bottom:10px;">${rows}</div>
     <div style="background:#f8f7f4;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;">
@@ -11426,7 +11426,7 @@ function acQlinkCalc_(){
       <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Kept deductions</span><span style="font-weight:700;color:#374151;">${fmt(keptTotal)}</span></div>
       ${spaceCreated>0?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Space created</span><span style="font-weight:700;color:#16a34a;">+${fmt(spaceCreated)}</span></div>`:''}
       <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Available space</span><span style="font-weight:700;color:#0d1f3c;">${fmt(available)}</span></div>
-      ${newPrem?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">New Sky premium</span><span style="font-weight:700;color:#c9922a;">${fmt(newPrem)}</span></div>`:''}
+      ${newPrem?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">New Sky premium</span><span style="font-weight:700;color:#A8001C;">${fmt(newPrem)}</span></div>`:''}
       ${newPrem?`<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#6b7280;">Remaining after</span><span style="font-weight:700;color:${colour};">${fmt(afterNew)}</span></div>`:''}
     </div>
     <div style="margin-top:10px;background:${fits?'#dcfce7':'#fee2e2'};border-radius:10px;padding:12px 14px;text-align:center;">
@@ -11510,7 +11510,7 @@ function loadPdfLib(){
 
 /* ── PROSPECT MAP ── */
 const PM_TYPES={
-  school:{label:'School/College',icon:'🏫',color:'#1b3460',
+  school:{label:'School/College',icon:'🏫',color:'#0f0f0f',
     qs:['"amenity"="school"','"amenity"="college"','"amenity"="university"','"amenity"="kindergarten"'],
     detect:t=>['school','college','university','kindergarten'].includes(t.amenity)},
   police:{label:'SAPS',icon:'👮',color:'#dc2626',
@@ -11525,12 +11525,12 @@ const PM_TYPES={
   prison:{label:'Correctional',icon:'⛓️',color:'#78350f',
     qs:['"amenity"="prison"','"amenity"="detention_centre"'],
     detect:t=>['prison','detention_centre'].includes(t.amenity)},
-  government:{label:'Gov / Municipality',icon:'🏛️',color:'#c9922a',
+  government:{label:'Gov / Municipality',icon:'🏛️',color:'#A8001C',
     qs:['"office"="government"','"amenity"="townhall"','"office"="municipality"','"office"="administrative"','"office"="government_office"','"amenity"="community_centre"'],
     detect:t=>['government','municipality','administrative','government_office'].includes(t.office)||['townhall','community_centre'].includes(t.amenity)},
 };
 const PM_STAGES=['📍 Mapped','👣 Visited','🤝 PIC Met','📅 Meeting Booked','🎤 Presented','✅ LOAs Collected'];
-const PM_STAGE_COLORS=['#6b7280','#2563eb','#7c3aed','#d97706','#0891b2','#16a34a'];
+const PM_STAGE_COLORS=['#6b7280','#2563eb','#A8001C','#d97706','#A8001C','#16a34a'];
 let _pmMap=null,_pmMapMarkers=[],_pmActiveTypes=new Set(['school']),_pmCenter=null;
 
 function loadLeaflet(){
@@ -11660,7 +11660,7 @@ async function pmLoadFacilities(){
         `<span style="font-size:11px;color:#6b7280">${cfg.label}</span><br><br>`+
         (alreadyAdded
           ?`<span style="font-size:11px;color:#16a34a;font-weight:700">✓ Already in pipeline</span>`
-          :`<button onclick="pmAddToProspects('${safeN}','${type}',${elLat},${elLon})" style="background:#1b3460;color:#fff;border:none;border-radius:7px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;width:100%">+ Add to Pipeline</button>`
+          :`<button onclick="pmAddToProspects('${safeN}','${type}',${elLat},${elLon})" style="background:#0f0f0f;color:#fff;border:none;border-radius:7px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;width:100%">+ Add to Pipeline</button>`
         )+'</div>'
       );
       _pmMapMarkers.push(marker);
@@ -12016,7 +12016,7 @@ function mdSetProgress(status,pct,msg){
       <span style="font-size:11px;font-weight:700;color:#374151;">${Math.round(pct)}%</span>
     </div>
     <div style="background:#e5e7eb;border-radius:999px;height:7px;overflow:hidden;">
-      <div style="background:linear-gradient(90deg,#1b4f8a,#c9922a);height:100%;width:${pct}%;border-radius:999px;transition:width 0.25s ease;"></div>
+      <div style="background:linear-gradient(90deg,#1b4f8a,#A8001C);height:100%;width:${pct}%;border-radius:999px;transition:width 0.25s ease;"></div>
     </div>
   </div>`;
 }
@@ -12248,7 +12248,7 @@ function _renderDiaryCutoffBanner(){
   if(!cur){el.innerHTML='';return;}
   const days=Math.ceil((new Date(cur.cutoff+'T20:00:00')-new Date())/86400000);
   const urgent=days<=5;
-  el.innerHTML=`<div style="margin-bottom:10px;padding:9px 14px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:${urgent?'linear-gradient(90deg,#7f1d1d,#991b1b)':'linear-gradient(90deg,#0d1f3c,#1b3460)'};border:1px solid ${urgent?'#ef4444':'#c9922a'};">
+  el.innerHTML=`<div style="margin-bottom:10px;padding:9px 14px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:${urgent?'linear-gradient(90deg,#7f1d1d,#991b1b)':'linear-gradient(90deg,#0d1f3c,#0f0f0f)'};border:1px solid ${urgent?'#ef4444':'#A8001C'};">
     <div style="font-size:12px;font-weight:700;color:#f5d98b;">${days<=0?'⚠️ Cut-off TODAY at 20:00':days===1?'⚠️ Cut-off TOMORROW at 20:00':`📅 ${days} days to production cut-off`}</div>
     <div style="font-size:10px;color:rgba(255,255,255,0.65);white-space:nowrap;">${cur.cutoff}</div>
   </div>`;
@@ -12356,14 +12356,14 @@ function _renderDiaryWeek(el,ws,DAYS3,DAYS1,MONTHS){
     h+=`<div class="diary-week-col ${dc}${isToday?' today':''}${isMini?' minicutoff':''}${hasHerdW?' herd-blocked':''}">`;
     h+=`<div class="diary-week-col-hd">${DAYS3[date.getDay()].slice(0,3)}</div>`;
     h+=`<div class="diary-week-col-day">${date.getDate()}</div>`;
-    if(hasHerdW)h+=`<div style="font-size:8px;font-weight:700;color:#7c3aed;text-align:center;margin-bottom:3px;">👥 HERD MTG</div>`;
+    if(hasHerdW)h+=`<div style="font-size:8px;font-weight:700;color:#A8001C;text-align:center;margin-bottom:3px;">👥 HERD MTG</div>`;
     if(isCutoff)h+=`<div style="font-size:8px;font-weight:700;color:#f5d98b;text-align:center;margin-bottom:3px;">CUT-OFF</div>`;
     else if(isMini)h+=`<div style="font-size:8px;font-weight:700;color:#92400e;text-align:center;margin-bottom:3px;">Mini ↓</div>`;
     if(phol)h+=`<div style="font-size:7px;color:#dc2626;font-weight:700;text-align:center;margin-bottom:3px;line-height:1.2;">${phol}</div>`;
     diaryGetSystemChips(date,isCutoff).forEach(s=>h+=`<div class="diary-week-ev diary-chip ${s.cls}" title="${s.title}" ${s.cls==='precan-lbl'?'onclick="window.open(\'https://docs.google.com/spreadsheets/d/1Wt8hpkJXs5cPRCGbSeZJaGOBFcZUjitIoizkssPMJ1E/edit?usp=drivesdk\',\'_blank\')" style="cursor:pointer;"':''}>${s.label}</div>`);
     evs.forEach(ev=>{h+=`<div class="diary-week-ev diary-chip ${ev.type||'other'}" onclick="diaryViewEvent('${ev.id}')">${ev.startTime?ev.startTime.slice(0,5)+' ':''}${ev.title}</div>`;});
     h+=hasHerdW
-      ?`<div onclick="showAlert('Herd Meeting scheduled — this slot is blocked for advisors.','error')" style="text-align:center;font-size:14px;color:#c4b5fd;cursor:default;margin-top:4px;">🔒</div>`
+      ?`<div onclick="showAlert('Herd Meeting scheduled — this slot is blocked for advisors.','error')" style="text-align:center;font-size:14px;color:#fca5a5;cursor:default;margin-top:4px;">🔒</div>`
       :`<div onclick="diaryOpenAdd('${dk}')" style="text-align:center;font-size:16px;color:#d1d5db;cursor:pointer;margin-top:4px;">+</div>`;
     h+='</div>';
   }
@@ -12380,7 +12380,7 @@ function _renderDiaryDay(el,MONTHS){
   if(!isMgrD&&_diaryHasHerdMeeting(dk)){
     const hev=diaryGetEvents().find(e=>e.date===dk&&e.type==='meeting'&&e.advisorCode==='ALL');
     const tStr=hev?.startTime&&hev?.endTime?` · ${hev.startTime}–${hev.endTime}`:'';
-    h+=`<div style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px;font-weight:700;color:#5b21b6;">👥 Herd Meeting scheduled${tStr} — you cannot add an appointment in this slot.</div>`;
+    h+=`<div style="background:#f5f3ff;border:1.5px solid #fca5a5;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px;font-weight:700;color:#5b21b6;">👥 Herd Meeting scheduled${tStr} — you cannot add an appointment in this slot.</div>`;
   }
   if(phol)h+=`<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;font-weight:600;color:#dc2626;">🔴 Public Holiday: ${phol}</div>`;
   if(exam)h+=`<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;font-weight:600;color:#d97706;">⚠️ ${exam} — access possible but limited</div>`;
@@ -12688,9 +12688,9 @@ function renderTermCal(){
 }
 const _APPT_STATUSES=[
   {v:'confirmed', label:'Confirmed', color:'#16a34a', bg:'#dcfce7'},
-  {v:'done',      label:'Done',      color:'#1d4ed8', bg:'#dbeafe'},
+  {v:'done',      label:'Done',      color:'#A8001C', bg:'#fef9ec'},
   {v:'postponed', label:'Postponed', color:'#d97706', bg:'#fef3c7'},
-  {v:'revisit',   label:'Revisit',   color:'#7c3aed', bg:'#ede9fe'},
+  {v:'revisit',   label:'Revisit',   color:'#A8001C', bg:'#ede9fe'},
   {v:'tentative', label:'Tentative', color:'#9ca3af', bg:'#f3f4f6'},
 ];
 function diaryShowDayPanel(dk){
@@ -12727,7 +12727,7 @@ function diaryShowDayPanel(dk){
               <div style="min-width:0;">
                 <div style="font-size:14px;font-weight:700;color:#0d1f3c;">${ev.title}</div>
                 ${timeStr?`<div style="font-size:11px;color:#6b7280;margin-top:2px;">⏰ ${timeStr}</div>`:''}
-                ${ev.location?`<div style="font-size:11px;margin-top:2px;"><a href="${mapsUrl}" target="_blank" style="color:#1d4ed8;text-decoration:none;font-weight:600;">📍 ${ev.location}</a></div>`:''}
+                ${ev.location?`<div style="font-size:11px;margin-top:2px;"><a href="${mapsUrl}" target="_blank" style="color:#A8001C;text-decoration:none;font-weight:600;">📍 ${ev.location}</a></div>`:''}
                 ${ev.notes?`<div style="font-size:11px;color:#9ca3af;margin-top:2px;">📝 ${ev.notes}</div>`:''}
                 ${isOps&&ev.advisorName?`<div style="font-size:11px;color:#6b7280;margin-top:2px;">👤 ${ev.advisorName}</div>`:''}
               </div>
@@ -13006,7 +13006,7 @@ function drFmtMoney(v){
   return'R '+n.toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 function drStatusBadge(s){
-  const map={'In-Force':'#059669','Pending In-Force':'#0284c7','Lapsed':'#ea580c','Cancelled':'#dc2626','Not Taken Up':'#6b7280','Out-of-Force':'#7c3aed','Surrendered':'#92400e','Paid Up':'#374151'};
+  const map={'In-Force':'#059669','Pending In-Force':'#0284c7','Lapsed':'#ea580c','Cancelled':'#dc2626','Not Taken Up':'#6b7280','Out-of-Force':'#A8001C','Surrendered':'#92400e','Paid Up':'#374151'};
   const col=map[s]||'#9ca3af';
   return`<span style="background:${col};color:#fff;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap;">${s||'—'}</span>`;
 }
@@ -13138,7 +13138,7 @@ const FORMS_CAT = [
     { id:'refund_letter',   name:'Refund Request Letter',      desc:'Request premium refund after cancellation' },
     { id:'precan_reversal', name:'Pre-Cancellation Reversal',  desc:'Withdraw a previous cancellation request' },
   ]},
-  { fsp:'Regulatory', color:'#7c3aed', forms:[
+  { fsp:'Regulatory', color:'#A8001C', forms:[
     { id:'repl_disclosure', name:'Replacement Disclosure & Client Acknowledgment', desc:'Client confirms voluntary replacement — adviser + client sign' },
   ]},
   // FSP-specific forms — hidden for now
@@ -14594,7 +14594,7 @@ function updfRenderList(){
     const name=entry.file.name;
     const size=(entry.file.size/1024).toFixed(1)+' KB';
     let statusHtml='';
-    if(entry.status==='unlocking')statusHtml=`<div id="updfSt_${entry.id}" style="font-size:11px;color:#075985;padding:4px 0;">Unlocking…</div>`;
+    if(entry.status==='unlocking')statusHtml=`<div id="updfSt_${entry.id}" style="font-size:11px;color:#5c0007;padding:4px 0;">Unlocking…</div>`;
     else if(entry.status==='done')statusHtml=`<div style="font-size:11px;color:#16a34a;padding:4px 0;">✅ Unlocked — <button onclick="updfDownloadFile('${entry.id}')" style="background:none;border:none;color:#065f46;font-weight:700;cursor:pointer;font-size:11px;text-decoration:underline;">Download</button></div>`;
     else if(entry.status==='pwd_needed')statusHtml=`<div style="margin-top:6px;"><div style="font-size:11px;color:#92400e;margin-bottom:4px;">🔐 Enter password:</div><div style="display:flex;gap:6px;"><input id="updfPwd_${entry.id}" type="password" placeholder="PDF password…" style="flex:1;padding:7px 10px;font-size:12px;border:1px solid #e5e7eb;border-radius:8px;" onkeydown="if(event.key==='Enter')updfUnlockFile('${entry.id}')"/><button onclick="updfUnlockFile('${entry.id}')" style="background:#0d1f3c;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">Unlock</button></div><div id="updfSt_${entry.id}" style="font-size:11px;color:#dc2626;padding:4px 0;display:none;"></div></div>`;
     else if(entry.status==='error')statusHtml=`<div style="font-size:11px;color:#dc2626;padding:4px 0;">❌ ${entry.error||'Could not process'}</div>`;
@@ -14918,7 +14918,7 @@ function _rfInitSigPad(canvasId){
   const w=Math.round(rect.width||300),h=Math.round(rect.height||120);
   cv.width=w*dpr;cv.height=h*dpr;
   const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
-  ctx.strokeStyle='#1d4ed8';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='#A8001C';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';
   let drawing=false,lx=0,ly=0;
   function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return[(t.clientX-r.left),(t.clientY-r.top)];}
   function start(e){e.preventDefault();drawing=true;[lx,ly]=pos(e);}
@@ -15033,7 +15033,7 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#111;padding:16
 .sec-hd{font-size:10px;font-weight:bold;color:#fff;padding:6px 10px;}
 .sec-body{padding:10px;}
 table{width:100%;border-collapse:collapse;font-size:10px;}
-th{background:#1d4ed8;color:#fff;padding:5px 7px;text-align:left;}
+th{background:#A8001C;color:#fff;padding:5px 7px;text-align:left;}
 td{padding:5px 7px;border:1px solid #e5e7eb;vertical-align:top;}
 tr:nth-child(even) td{background:#f9fafb;}
 .chk-row{display:flex;gap:7px;padding:5px 0;border-bottom:1px solid #f3f4f6;align-items:flex-start;}
@@ -15053,7 +15053,7 @@ tr:nth-child(even) td{background:#f9fafb;}
   <div class="meta">Competitor(s): ${d.competitor||'N/A'} &nbsp;|&nbsp; Policy No: ${d.competitorPolicy||'N/A'} &nbsp;|&nbsp; Independent Contractor: ${d.advisorName}</div>
 </div>
 
-<div class="sec"><div class="sec-hd" style="background:#1d4ed8;">Part A — Affordability, Budget &amp; Persal Cap Declaration</div><div class="sec-body">
+<div class="sec"><div class="sec-hd" style="background:#A8001C;">Part A — Affordability, Budget &amp; Persal Cap Declaration</div><div class="sec-body">
 <table style="margin-bottom:10px;">
   <tr><th>Item</th><th>Value</th></tr>
   <tr><td>Declared Monthly Budget</td><td><b>${fmt(d.budgetDeclared)}</b></td></tr>
@@ -15073,7 +15073,7 @@ tr:nth-child(even) td{background:#f9fafb;}
 <div class="warn">⚠️ <b>Insurable Interest Mandate:</b> Sharing a Clan Name (Isiduko / Sereto) does NOT constitute insurable interest. Only direct blood relatives or legal dependants may be listed.</div>
 </div></div>
 
-<div class="sec"><div class="sec-hd" style="background:#7c3aed;">Part C — Mandatory FAIS Statutory Disclosures</div><div class="sec-body">
+<div class="sec"><div class="sec-hd" style="background:#A8001C;">Part C — Mandatory FAIS Statutory Disclosures</div><div class="sec-body">
 <div class="chk-row">${chk(d.waitingChecked)} <span><b>Waiting Period Differentiation:</b> Any increase in cover amounts above current policy limits is NOT waived and is subject to standard statutory waiting periods for natural death.</span></div>
 <div class="chk-row">${chk(d.lossChecked)} <span><b>Irrevocable Loss of Benefits:</b> Removing or reducing previously covered lives voluntarily forfeits their existing active cover. They must serve full waiting periods as new entrants if re-added.</span></div>
 <div class="chk-row">${chk(d.proofChecked)} <span><b>6-Month Claim Warning:</b> If a natural death claim occurs within the first 6 months of this policy, written proof that the previous policy was successfully cancelled must be provided.</span></div>
@@ -15147,7 +15147,7 @@ const REPL_SLIDES = [
     say:'Every insurer in South Africa has a 6-month waiting period for natural death on a new policy. Not just us — every single one. That\'s regulated by law.\n\nSo here is what we do: we never cancel your old policy until your new one is confirmed active and your first debit order has cleared. You run both for a short overlap period.\n\nI will tell you exactly when it is safe to cancel the old one. Your family will never be without cover. That is my commitment to you.'
   },
   {
-    bg:'#3b0764', accent:'#c4b5fd',
+    bg:'#3b0764', accent:'#fca5a5',
     subtitle:'Step 7 of 8 — Establish Real Affordability',
     title:'What\'s Comfortable for You Each Month?',
     say:'I need you to answer this honestly — not what you\'re currently paying, but what is the maximum you would be comfortable paying for this cover on an ongoing basis?\n\nI\'m going to go through your bank statements with you so we can confirm the number is real. A policy that lapses because it\'s unaffordable protects nobody.\n\nI would rather put you on less cover that stays on the books than more cover that falls away in six months.'
@@ -15384,7 +15384,7 @@ function renderProdSnap(){
   }).join('');
   el.innerHTML=`
     <div style="background:linear-gradient(135deg,#0c4a6e,#0369a1);border-radius:14px;padding:14px 16px;margin-bottom:12px;">
-      <div style="color:#bae6fd;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">Team Total — ${formatPeriodLabel(period)}</div>
+      <div style="color:#fca5a5;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">Team Total — ${formatPeriodLabel(period)}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
         <div>
           <div style="color:rgba(255,255,255,.55);font-size:10px;margin-bottom:2px;">Cases</div>
@@ -15838,9 +15838,9 @@ function mlFilter(f){
     const bid=b.id;
     const isActive=(f==='all'&&bid==='mlFiltAll')||(bid==='mlFilt'+f.charAt(0).toUpperCase()+f.slice(1));
     const dotColor={mlFiltNew:'#9ca3af',mlFiltContacted:'#f97316',mlFiltMeeting:'#f97316',mlFiltIssued:'#22c55e',mlFiltLost:'#ef4444'}[bid];
-    b.style.background=isActive?(dotColor||'#7c3aed'):'#fff';
+    b.style.background=isActive?(dotColor||'#A8001C'):'#fff';
     b.style.color=isActive?'#fff':(dotColor||'#374151');
-    b.style.borderColor=isActive?(dotColor||'#7c3aed'):(dotColor||'#e5e7eb');
+    b.style.borderColor=isActive?(dotColor||'#A8001C'):(dotColor||'#e5e7eb');
   });
   mlRenderLeads(mlFilteredLeads());
 }
@@ -15873,7 +15873,7 @@ function mlRenderLeads(leads){
     const ficaList=(l.ficaDocs||[]).join(', ')||'None noted';
     const mNotes=l.mastheadNotes?`<div style="margin-top:8px;padding:8px 10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:11px;color:#166534;"><b>Masthead update:</b> ${l.mastheadNotes}</div>`:'';
     const canEdit=isManager||(currentUser?.code&&l.advisorCode===currentUser.code);
-    const editBtn=canEdit?`<button onclick="mlEditLead('${l.id}')" style="padding:4px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:11px;color:#1d4ed8;cursor:pointer;font-weight:600;">Edit</button>`:'';
+    const editBtn=canEdit?`<button onclick="mlEditLead('${l.id}')" style="padding:4px 10px;background:#fffbeb;border:1px solid #fca5a5;border-radius:8px;font-size:11px;color:#A8001C;cursor:pointer;font-weight:600;">Edit</button>`:'';
     const delBtn=isManager?`<button onclick="mlDelete('${l.id}')" style="padding:4px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:11px;color:#dc2626;cursor:pointer;font-weight:600;">Delete</button>`:'';
     const docsLine=l.supportingDocs?`<div style="font-size:11px;color:#6b7280;margin-bottom:4px;">📎 Docs: ${l.supportingDocs}</div>`:'';
     return `<div style="background:#fff;border:1px solid #e8e4db;border-radius:16px;padding:14px 16px;">
@@ -16106,7 +16106,7 @@ function mlPartnerRender(leads){
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;">
         <div>
           <div style="font-size:14px;font-weight:700;color:#0d1f3c;">${l.clientName||'—'}</div>
-          <div style="font-size:12px;color:#6b7280;">${l.productNeed||'—'} · <a href="tel:${(l.clientPhone||'').replace(/\s/g,'')}" style="color:#7c3aed;font-weight:700;">${l.clientPhone||'—'}</a></div>
+          <div style="font-size:12px;color:#6b7280;">${l.productNeed||'—'} · <a href="tel:${(l.clientPhone||'').replace(/\s/g,'')}" style="color:#A8001C;font-weight:700;">${l.clientPhone||'—'}</a></div>
           ${l.clientId?`<div style="font-size:11px;color:#9ca3af;">ID: ${l.clientId}</div>`:''}
         </div>
         ${stBadge}
