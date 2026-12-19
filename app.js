@@ -160,7 +160,7 @@ All 4 criteria must be met simultaneously. NTU = 4-month NTU rate.
 - Persistency measured over 15-month window. Lapse before 15 months = potential clawback.
 - 24-month contractual commitment per policy.
 REINSTATEMENT RULES (Updated June 2026 — unified rule for all products):
-- ALL PRODUCTS (Value Funeral Plan, AIO, Enhanced Priority): Minimum 1 month's full premium paid within 120 days of lapse date. Covers LAPSED, NTU, NTU-CAN, CANCELLED, PDU statuses. Maximum 3 reinstatements per 12-month period per policy. A Workflo case must be opened on Connect Me for every reinstatement.
+- ALL PRODUCTS (Value Funeral Plan, AIO, Enhanced Priority): Minimum 1 month's full premium paid within 90 days of lapse date. Covers LAPSED, NTU, NTU-CAN, CANCELLED, PDU statuses. Maximum 3 reinstatements per 12-month period per policy. A Workflo case must be opened on Connect Me for every reinstatement.
 - Payment amount must be exact premium or more — a lesser payment results in non-reinstatement.
 - Reinstatement Form + Stop Order Mandate must be signed by client, advisor, and sales manager.
 - Policy holder must sign reinstatement request; signature must match previous documents on file.
@@ -368,7 +368,7 @@ When an advisor asks how to do something on the hub, direct them to the right fe
 - View production leaderboard → Home page (top 3). Manager: Tools → Team Snapshot for a full breakdown.
 - Build a meeting agenda → Manager Resources → Meeting Agenda Builder.
 - Request a policy schedule or send a refund request email → Tools → Client & Field → Schedule Tracker. Upload the LOA → AI fills client details → select companies → Generate Email.
-- Build a reinstatement pack → Tools → Case & Documentation → Reinstatement Pack Builder. Includes the funeral reinstatement cheat sheet (120-day window, required docs, SLA).
+- Build a reinstatement pack → Tools → Case & Documentation → Reinstatement Pack Builder. Includes the funeral reinstatement cheat sheet (90-day window, required docs, SLA).
 
 ## COMPETITOR POSITIONING (brief — see Intel page for full detail)
 - Assupol (DO NOT REPLACE): Sanlam now owns Assupol (Oct 2024). Cashback every 4 years — forfeited the moment any claim is made. Position Sky AIO as the premium adviser-led complement. Cannot replace; do a review only.
@@ -629,13 +629,13 @@ window.addEventListener('offline',()=>{
   if(currentUser)doLogout('connection_lost');
 });
 // ── REVOKED CODES — never display in rankings or anywhere on platform ──
-const REVOKED_CODES = new Set(['SKA313952','SKA311460','SKA310194','SKA315496','SKA312009','SKA310889','SKA315759','SKA315568','SKA313162','SKA315109','SKA316286','SKA313936']); // Rivaldo Rossouw — left team; Carlo Crusi — removed; Stefan Bekker — removed; Litha Qashani — removed; Adrian Roelfse — removed; Lwahluma Mtsulwana — removed; Lutho Mphahlele — removed; Stefan Barnard — removed; Ivan Davies — removed; Roger Pretorius — removed; Sello Kgopa — removed; Brian Steve Boucher — removed
+const REVOKED_CODES = new Set(['SKA313952','SKA311460','SKA310194','SKA315496','SKA312009','SKA310889','SKA315759','SKA315568','SKA313162','SKA315109','SKA316286','SKA313936','SKA310185','SKA312741','SKA313383','SKA316161','SKA311749','SKA305313','SKA312797','SKA310333']); // Rivaldo Rossouw — left; Carlo Crusi — removed; Stefan Bekker — removed; Litha Qashani — removed; Adrian Roelfse — removed; Lwahluma Mtsulwana — removed; Lutho Mphahlele — removed; Stefan Barnard — removed; Ivan Davies — removed; Roger Pretorius — removed; Sello Kgopa — removed; Brian Boucher — removed; Benjamin Bothma — pending re-registration; Joshua Pretorius — pending; Kevin Kruger — pending; Micaiah Coltman — pending; Linley Kritzinger — pending; Miranda Adams — pending; Giqma Salie — pending; Rosaine Allie — pending
 const EXCLUDED_NAMES = new Set(['Thomas Taylor']); // removed from team
 
 // ── NEW ADVISORS — dynamic "New" badge ──
 // Established advisors (were on the team before the hub launched) never get the badge.
 // All others: 90 days from registeredAt. Auto-expires — no manual cleanup needed.
-const _ESTABLISHED_CODES=new Set(['SKA310185','SKA312741','SKA313383','SKA311749','SKA316161','SKA305313']);
+const _ESTABLISHED_CODES=new Set([]);
 function _newBadge(code){
   if(_ESTABLISHED_CODES.has(code))return'';
   const u=getUsers()[code];
@@ -647,28 +647,12 @@ function _newBadge(code){
 
 // ── APPROVED ADVISOR WHITELIST ──
 const APPROVED_CODES = new Set([
-  'SKA310185', // Benjamin Bothma
-  'SKA312741', // Joshua Pretorius
-  'SKA313383', // Kevin Kruger
-  'SKA316161', // Micaiah Coltman
-  'SKA311749', // Linley Kritzinger
-  'SKA305313', // Miranda Adams
-  'SKA312797', // Giqma Salie
-  'SKA310333',  // Rosaine Allie
   'PURSHIVILLE',
   'ARLENE',
 ]);
 
 // Authoritative advisor list for stats — all whitelisted advisors with names
 const ADVISOR_LIST = [
-  {code:'SKA310185', name:'Benjamin Bothma'},
-  {code:'SKA312741', name:'Joshua Pretorius'},
-  {code:'SKA313383', name:'Kevin Kruger'},
-  {code:'SKA316161', name:'Micaiah Coltman'},
-  {code:'SKA311749', name:'Linley Kritzinger'},
-  {code:'SKA305313', name:'Miranda Adams'},
-  {code:'SKA312797', name:'Giqma Salie'},
-  {code:'SKA310333',  name:'Rosaine Allie'},
 ].sort((a,b)=>a.name.localeCompare(b.name));
 const _advisorNameMap=Object.fromEntries(ADVISOR_LIST.map(a=>[a.code,a.name]));
 
@@ -4218,7 +4202,7 @@ Please contact the client immediately and revert to me with feedback before 10:3
 
 Please make contact with the client today and revert to me by 15:00 with the outcome. I need to log this on Connect Me before end of day.
 
-Note: the reinstatement window for this policy closes on [Date — 120 days from lapse date].`
+Note: the reinstatement window for this policy closes on [Date — 90 days from lapse date].`
   },
   {
     id:'advisor_fica',
@@ -8436,7 +8420,7 @@ function generateBrief(){
   // ntu approaching
   const ntuRows=getTracker('ntu');
   const critNtu=ntuRows.filter(r=>{if(!r.lapseDate)return false;const d=new Date(r.lapseDate),diff=Math.floor((Date.now()-d)/86400000);return(120-diff)>=0&&(120-diff)<=30;});
-  const ntuLine=critNtu.length>0?critNtu.length+' case'+(critNtu.length>1?'s':'')+' within 30 days of 120-day window':'None approaching';
+  const ntuLine=critNtu.length>0?critNtu.length+' case'+(critNtu.length>1?'s':'')+' within 30 days of 90-day window':'None approaching';
 
   // hr pending
   const hrRows=getTracker('hr');
@@ -8574,8 +8558,8 @@ function renderTodayFocus(targetId){
   else{const td=new Date(now.getFullYear(),now.getMonth(),d+1);if(PAYMENT_DATES.includes(td.getDate()))items.push({p:'warn',t:'today',i:'💳',a:td.getDate()+'th pay date tomorrow — send payment reminders now',d:'WhatsApp clients today to ensure funds are available before their deduction date'});
   else{const nxtP=PAYMENT_DATES.map(pd=>{let rd=new Date(now.getFullYear(),now.getMonth(),pd-1);if(rd<now)rd=new Date(now.getFullYear(),now.getMonth()+1,pd-1);return{d:pd,dl:Math.round((rd-now)/86400000)};}).sort((a,b)=>a.dl-b.dl)[0];if(nxtP)items.push({p:'info',t:nxtP.d+(nxtP.d===1?'st':'th'),i:'💳',a:'Next pay date: '+(nxtP.d===1?'1st':nxtP.d+'th')+' — in '+nxtP.dl+' day'+(nxtP.dl!==1?'s':''),d:'Send WhatsApp reminder the day before for affected clients'});}}
   // NTU critical
-  const critNtu=getTracker('ntu').filter(r=>r.lapseDate&&(120-daysFrom(r.lapseDate))>=0&&(120-daysFrom(r.lapseDate))<=30);
-  if(critNtu.length)items.push({p:'warn',t:'watch',i:'⏳',a:critNtu.length+' NTU/lapse case'+(critNtu.length>1?'s':'')+' in 30-day critical window',d:'Follow up on reinstatement — 120-day window closing soon. See NTU tracker below.'});
+  const critNtu=getTracker('ntu').filter(r=>r.lapseDate&&(90-daysFrom(r.lapseDate))>=0&&(90-daysFrom(r.lapseDate))<=30);
+  if(critNtu.length)items.push({p:'warn',t:'watch',i:'⏳',a:critNtu.length+' NTU/lapse case'+(critNtu.length>1?'s':'')+' in 30-day critical window',d:'Follow up on reinstatement — 90-day window closing soon. See NTU tracker below.'});
   // HR open
   const hrOpen=getTracker('hr').filter(r=>r.status!=='Cleared');
   if(hrOpen.length)items.push({p:'info',t:'watch',i:'🏦',a:hrOpen.length+' HR engagement'+(hrOpen.length>1?'s':'')+' open',d:'PERSAL cases blocked — follow up with HR and Zuki on clearing status'});
@@ -8655,9 +8639,9 @@ function renderNtuTracker(){
   const rows=getTracker('ntu'),tbody=document.getElementById('ntuBody');
   const sumEl=document.getElementById('ntuSummary');
   if(sumEl){if(!rows.length)sumEl.textContent='No cases tracked';else{const crit=rows.filter(r=>{if(!r.lapseDate)return false;const dl=120-daysFrom(r.lapseDate);return dl>=0&&dl<=30;}).length;sumEl.innerHTML=rows.length+' case'+(rows.length>1?'s':'')+' tracked'+(crit?` · <span style="color:#dc2626;font-weight:600;">${crit} in critical window</span>`:'');}}
-  if(!rows.length){tbody.innerHTML=`<tr><td colspan="8" style="color:#9ca3af;text-align:center;padding:1.25rem;font-size:12px;">No NTU / lapse cases tracked — click "+ Add case" to monitor 120-day windows</td></tr>`;return;}
+  if(!rows.length){tbody.innerHTML=`<tr><td colspan="8" style="color:#9ca3af;text-align:center;padding:1.25rem;font-size:12px;">No NTU / lapse cases tracked — click "+ Add case" to monitor 90-day windows</td></tr>`;return;}
   tbody.innerHTML=rows.map((r,i)=>{
-    const dl=r.lapseDate?Math.max(0,120-daysFrom(r.lapseDate)):null;
+    const dl=r.lapseDate?Math.max(0,90-daysFrom(r.lapseDate)):null;
     const dcls=dl===null?'ok':dl<=15?'critical':dl<=30?'warn':'ok';
     return`<tr><td>${r.advisor||'—'}</td><td>${r.client||'—'}</td><td style="font-family:monospace;font-size:11px;">${r.policy||'—'}</td><td>${r.type||'—'}</td><td>${r.lapseDate||'—'}</td><td><span class="days-badge ${dcls}">${dl===null?'—':dl+' days'}</span></td><td><span class="status-badge ${r.status==='Reinstated'?'sb-saved':r.status==='In progress'?'sb-inprog':'sb-pending'}">${r.status||'Pending'}</span></td><td><button class="del-btn" onclick="delRow('ntu',${i})">✕</button></td></tr>`;
   }).join('');
@@ -15688,7 +15672,7 @@ const TOUR_STEPS=[
   {page:'canpack',target:'#page-canpack',title:'Merge Docs — Build the IMP Pack',text:'Combine your signed declaration form, ROA, and policy schedule into a single PDF for IMP submission. This is the §8 file checklist in practice. Auto-compresses to stay within the 4MB IMP limit.',pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
   {page:'cancellations',target:'#page-cancellations',title:'Cancellation Pack Builder — Process & Forms',text:"Tap the Process Guide at the top to walk through all 8 steps with your client — from requesting schedules to delivering proof of cancellation to both HR and the new insurer (which waives the 6-month natural death waiting period). Below: each insurer's required form (AL9, own form, or own letter) and the Pack Builder to merge everything per insurer into one PDF.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
   {page:'claimpack',target:'#page-claimpack',title:'Claim Pack Builder — Be There When It Matters',text:"Guide the family through a death or disability claim. Shows exactly which documents are required, walks through the process step by step, and merges all claim documents into a single pack ready to submit. Contact the back office for all claim follow-up.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
-  {page:'reinstatement',target:'#page-reinstatement',title:'Reinstatement Pack Builder — Save the Policy',text:"A lapsed policy can be reinstated within 120 days of the lapse date — this applies to Value Funeral Plan, AIO, and Enhanced Priority. Maximum 3 reinstatements per 12 months. The quick reference cheat sheet shows eligible statuses (LAPSE, NTU, NTU-CAN, PDU, CANCELLED), payment rules, and required documents. The Pack Builder merges the reinstatement form, debit mandate, and proof of payment into a single submission pack.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
+  {page:'reinstatement',target:'#page-reinstatement',title:'Reinstatement Pack Builder — Save the Policy',text:"A lapsed policy can be reinstated within 90 days of the lapse date — this applies to Value Funeral Plan, AIO, and Enhanced Priority. Maximum 3 reinstatements per 12 months. The quick reference cheat sheet shows eligible statuses (LAPSE, NTU, NTU-CAN, PDU, CANCELLED), payment rules, and required documents. The Pack Builder merges the reinstatement form, debit mandate, and proof of payment into a single submission pack.",pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit'},
   {page:'replform',target:'#page-replform',title:'Replacement Form — Full Digital Case Capture',text:'Capture the complete replacement case digitally: client info, competitor insurer, cover amounts, insurable interest, affordability declaration, and digital signatures from both advisor and client. Exports a compliant PDF.',pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit',managerOnly:true},
   {page:'appchecks',target:'#page-appchecks',title:'App Checks — Track the Case to Paid',text:'Track submitted cases from Pending Approval through Spotcheck to Approved. Log all policies per case and monitor each through the pipeline. This is how you know a case is progressing and when commission will run.',pos:'bottom',phase:'Phase 6 of 7 — Pack & Submit',managerOnly:true},
   // ── Phase 7 — Support & Resources ─────────────────────────────────────────────
